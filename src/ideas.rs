@@ -220,7 +220,7 @@ pub fn assess(vector: &[f64; Axis::ALL.len()]) -> Vec<(&'static str, f64)> {
 
 #[cfg(test)]
 mod tests {
-    use super::{assess, rank, IDEAS};
+    use super::{assess, IDEAS};
     use crate::axis::Axis;
 
     #[test]
