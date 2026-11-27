@@ -10,6 +10,11 @@ use axis::Axis;
 use rand::seq::SliceRandom;
 use std::io::{self, Write};
 
+/// Fewer answered items than this and an axis coordinate is mostly noise:
+/// with 12 items per axis, three answers (even unanimous ones) cannot be
+/// told apart from a coin flip.
+const LOW_CONFIDENCE_ITEMS: usize = 4;
+
 fn euclidean_distance_sq(a: &[f64; Axis::ALL.len()], b: &[f64; Axis::ALL.len()]) -> f64 {
     a.iter()
         .zip(b.iter())
@@ -25,36 +30,40 @@ fn cosine_similarity(a: &[f64; Axis::ALL.len()], b: &[f64; Axis::ALL.len()]) -> 
     if denominator == 0.0 { 0.0 } else { dot / denominator }
 }
 
-fn similarity_score(dist_sq: f64, cosine: f64) -> f64 {
-    const MAX_DIST_SQ: f64 = Axis::ALL.len() as f64 * 4.0;
-    (1.0 - dist_sq / MAX_DIST_SQ) * cosine
+/// Distance between the two farthest corners of the [-1, 1]^n profile space.
+fn max_distance() -> f64 {
+    2.0 * (Axis::ALL.len() as f64).sqrt()
 }
 
-fn similarity_percentage(score: f64) -> f64 {
-    (score * 100.0)
-        .round()
-        .clamp(0.0, 100.0)
+/// 1.0 for identical profiles, 0.0 for the opposite corners of the space.
+/// Straight-line distance in the profile space, normalised by its diameter.
+fn agreement(a: &[f64; Axis::ALL.len()], b: &[f64; Axis::ALL.len()]) -> f64 {
+    (1.0 - euclidean_distance_sq(a, b).sqrt() / max_distance()).clamp(0.0, 1.0)
+}
+
+fn agreement_percentage(score: f64) -> f64 {
+    (score * 100.0).round().clamp(0.0, 100.0)
 }
 
 fn top_figures(vector: &[f64; Axis::ALL.len()], n: usize) -> Vec<(&'static vectors::Figure, f64)> {
     let mut figures: Vec<_> = vectors::FIGURES
         .iter()
         .map(|fig| {
-            let dist_sq = euclidean_distance_sq(&fig.vector, vector);
-            let cosine = cosine_similarity(&fig.vector, vector);
-            let score = similarity_score(dist_sq, cosine);
-            (fig, dist_sq, score)
+            let score = agreement(&fig.vector, vector);
+            let heading = cosine_similarity(&fig.vector, vector);
+            (fig, score, heading)
         })
         .collect();
     figures.sort_by(|a, b| {
-        b.2.partial_cmp(&a.2)
+        b.1.partial_cmp(&a.1)
             .unwrap()
-            .then_with(|| a.1.partial_cmp(&b.1).unwrap())
+            .then_with(|| b.2.partial_cmp(&a.2).unwrap())
+            .then_with(|| a.0.name.cmp(b.0.name))
     });
     figures
         .into_iter()
         .take(n)
-        .map(|(fig, _, score)| (fig, similarity_percentage(score)))
+        .map(|(fig, score, _)| (fig, agreement_percentage(score)))
         .collect()
 }
 
@@ -65,9 +74,12 @@ fn main() {
         return;
     }
 
-    let vector = match parse_vector_args(&args) {
-        Ok(Some(vector)) => vector,
-        Ok(None) => run_questionnaire(),
+    let (vector, answered) = match parse_vector_args(&args) {
+        Ok(Some(vector)) => (vector, None),
+        Ok(None) => {
+            let profile = run_questionnaire();
+            (profile.vector, Some(profile.answered))
+        }
         Err(error) => {
             eprintln!("{error}");
             print_usage();
@@ -92,9 +104,41 @@ fn main() {
         } else {
             "balanced"
         };
-        println!("{}: {score:+.2} ({pole})", axis.name());
+        let mut line = format!("{}: {score:+.2} ({pole})", axis.name());
+        if let Some(answered) = answered {
+            let count = answered[axis.index()];
+            if count < LOW_CONFIDENCE_ITEMS {
+                line.push_str(&format!("  [low confidence: {count}/12 answered]"));
+            }
+        }
+        println!("{line}");
     }
-    let matched_ideas = assess(vector);
+    // A label computed from a handful of answers is not worth showing without a
+    // caveat: one answer can move a coordinate by 0.17, which is wider than most
+    // of the thresholds in the idea table.
+    if let Some(answered) = answered {
+        let thin = answered.iter().filter(|&&count| count < LOW_CONFIDENCE_ITEMS).count();
+        if thin > 0 {
+            let total: usize = answered.iter().sum();
+            println!(
+                "\n[labels below are unreliable: {thin} of {} axes have fewer than \
+                 {LOW_CONFIDENCE_ITEMS} answers, {total}/{} items answered]",
+                Axis::ALL.len(),
+                all_questions().len(),
+            );
+        }
+    }
+
+    let matched_ideas = assess(&vector);
+    let matched_names: Vec<&str> = matched_ideas.iter().map(|(name, _)| *name).collect();
+
+    println!("\nClosest labels:");
+    if matched_ideas.is_empty() {
+        println!("- none: this profile is too mixed (or too centrist) for any label in the table");
+    }
+    for (name, clearance) in &matched_ideas {
+        println!("- {name} (clearance {clearance:+.2})");
+    }
 
     let top_5 = top_figures(&vector, 5);
     println!("\nTop 5 closest figures:");
@@ -102,27 +146,39 @@ fn main() {
         println!("{}. {} ({:.0}%)", i + 1, fig.name, similarity);
     }
 
-    match card::render(&format!("№ {id}"), &vector, &matched_ideas, &top_5) {
+    match card::render(&format!("№ {id}"), &vector, &matched_names, &top_5) {
         Ok(path) => println!("\nResult card saved to {}", path.display()),
         Err(error) => eprintln!("Could not render result card: {error}"),
     }
 }
 
-fn run_questionnaire() -> [f64; Axis::ALL.len()] {
+struct Profile {
+    vector: [f64; Axis::ALL.len()],
+    answered: [usize; Axis::ALL.len()],
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Answer {
+    /// Agreement weight in [-1, 1] before the pole is applied.
+    Weight(f64),
+    Skip,
+}
+
+fn run_questionnaire() -> Profile {
     let mut questions = all_questions();
     questions.shuffle(&mut rand::rng());
 
-    let mut scores = [0; Axis::ALL.len()];
-    let mut answered = [0; Axis::ALL.len()];
+    let mut scores = [0.0_f64; Axis::ALL.len()];
+    let mut answered = [0_usize; Axis::ALL.len()];
 
-    println!(
-        "Answer with y/n/x or 1/-1/0. y and 1 mean yes; n and -1 mean no; x and 0 mean neutral."
-    );
+    println!("Answer on a five-point scale, keys 1-5:");
+    println!("  1 yes   2 lean yes   3 neutral   4 lean no   5 no");
+    println!("y/n/x also work. Enter s to skip a question (it is not counted).");
 
     'questions: for (index, question) in questions.iter().enumerate() {
         loop {
             print!(
-                "\nQuestion {}/{}: {}\n[y/n/x/1/-1/0] > ",
+                "\nQuestion {}/{}: {}\n[1/2/3/4/5, s] > ",
                 index + 1,
                 questions.len(),
                 question.text
@@ -139,13 +195,19 @@ fn run_questionnaire() -> [f64; Axis::ALL.len()] {
                     break 'questions;
                 }
                 Ok(_) => match parse_answer(&input) {
-                    Some(response) => {
+                    Some(Answer::Skip) => {
+                        println!("Skipped (not counted on any axis).");
+                        break;
+                    }
+                    Some(Answer::Weight(weight)) => {
                         let axis_index = question.axis.index();
-                        scores[axis_index] += score_for(*question, response);
+                        scores[axis_index] += score_for(*question, weight);
                         answered[axis_index] += 1;
                         break;
                     }
-                    None => println!("Please enter y, n, x, 1, -1, or 0."),
+                    None => {
+                        println!("Enter 1-5, y, n, x, or s to skip.")
+                    }
                 },
                 Err(error) => {
                     eprintln!("Could not read your answer: {error}");
@@ -155,7 +217,10 @@ fn run_questionnaire() -> [f64; Axis::ALL.len()] {
         }
     }
 
-    std::array::from_fn(|index| normalize_score(scores[index], answered[index]))
+    Profile {
+        vector: std::array::from_fn(|index| normalize_score(scores[index], answered[index])),
+        answered,
+    }
 }
 
 fn parse_vector_args(args: &[String]) -> Result<Option<[f64; Axis::ALL.len()]>, String> {
@@ -190,46 +255,65 @@ fn parse_vector_args(args: &[String]) -> Result<Option<[f64; Axis::ALL.len()]>, 
 
 fn print_usage() {
     println!(
-        "Usage: postspace [--vector <market> <liberty> <progressivism> <transhumanism> <democracy> <conformism> <revolutionism>]"
+        "Usage: postspace [--vector <market> <liberty> <progressivism> <transhumanism> <democracy> <obscurantism> <revolutionism>]"
     );
     println!("Without arguments, start the interactive quiz. Use --help for this message.");
 }
 
-fn parse_answer(input: &str) -> Option<i32> {
+fn parse_answer(input: &str) -> Option<Answer> {
     match input.trim().to_ascii_lowercase().as_str() {
-        "y" | "1" => Some(1),
-        "n" | "-1" => Some(-1),
-        "x" | "0" => Some(0),
+        "1" | "+" | "y" | "yes" => Some(Answer::Weight(1.0)),
+        "2" | "half" | "0.5" => Some(Answer::Weight(0.5)),
+        "3" | "." | "x" | "neutral" | "0" => Some(Answer::Weight(0.0)),
+        "4" | "-half" | "-0.5" => Some(Answer::Weight(-0.5)),
+        "5" | "-" | "n" | "no" | "-1" => Some(Answer::Weight(-1.0)),
+        "s" | "skip" => Some(Answer::Skip),
         _ => None,
     }
 }
 
-fn score_for(question: Question, response: i32) -> i32 {
+fn score_for(question: Question, response: f64) -> f64 {
     response * question.pole.multiplier()
 }
 
-fn normalize_score(score: i32, answered: usize) -> f64 {
+fn normalize_score(score: f64, answered: usize) -> f64 {
     if answered == 0 {
         0.0
     } else {
-        (score as f64 / answered as f64).clamp(-1.0, 1.0)
+        (score / answered as f64).clamp(-1.0, 1.0)
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{normalize_score, parse_answer, parse_vector_args, score_for};
+    use super::{normalize_score, parse_answer, parse_vector_args, score_for, Answer};
     use crate::assessment::{all_questions, Pole, Question};
     use crate::axis::Axis;
 
+    fn close(a: f64, b: f64) -> bool {
+        (a - b).abs() < 1e-9
+    }
+
     #[test]
     fn parses_all_supported_answers() {
-        assert_eq!(parse_answer("Y"), Some(1));
-        assert_eq!(parse_answer("1"), Some(1));
-        assert_eq!(parse_answer("n"), Some(-1));
-        assert_eq!(parse_answer("-1"), Some(-1));
-        assert_eq!(parse_answer("x"), Some(0));
-        assert_eq!(parse_answer("0"), Some(0));
+        assert_eq!(parse_answer("+"), Some(Answer::Weight(1.0)));
+        assert_eq!(parse_answer("Y"), Some(Answer::Weight(1.0)));
+        assert_eq!(parse_answer("1"), Some(Answer::Weight(1.0)));
+        assert_eq!(parse_answer("half"), Some(Answer::Weight(0.5)));
+        assert_eq!(parse_answer("0.5"), Some(Answer::Weight(0.5)));
+        assert_eq!(parse_answer("2"), Some(Answer::Weight(0.5)));
+        assert_eq!(parse_answer("3"), Some(Answer::Weight(0.0)));
+        assert_eq!(parse_answer("4"), Some(Answer::Weight(-0.5)));
+        assert_eq!(parse_answer("5"), Some(Answer::Weight(-1.0)));
+        assert_eq!(parse_answer("x"), Some(Answer::Weight(0.0)));
+        assert_eq!(parse_answer("0"), Some(Answer::Weight(0.0)));
+        assert_eq!(parse_answer("-half"), Some(Answer::Weight(-0.5)));
+        assert_eq!(parse_answer("-0.5"), Some(Answer::Weight(-0.5)));
+        assert_eq!(parse_answer("-"), Some(Answer::Weight(-1.0)));
+        assert_eq!(parse_answer("n"), Some(Answer::Weight(-1.0)));
+        assert_eq!(parse_answer("-1"), Some(Answer::Weight(-1.0)));
+        assert_eq!(parse_answer("s"), Some(Answer::Skip));
+        assert_eq!(parse_answer("SKIP"), Some(Answer::Skip));
         assert_eq!(parse_answer("maybe"), None);
     }
 
@@ -241,9 +325,11 @@ mod tests {
             pole: Pole::Negative,
         };
 
-        assert_eq!(score_for(question, 1), -1);
-        assert_eq!(score_for(question, -1), 1);
-        assert_eq!(score_for(question, 0), 0);
+        assert!(close(score_for(question, 1.0), -1.0));
+        assert!(close(score_for(question, 0.5), -0.5));
+        assert!(close(score_for(question, 0.0), 0.0));
+        assert!(close(score_for(question, -0.5), 0.5));
+        assert!(close(score_for(question, -1.0), 1.0));
     }
 
     #[test]
@@ -253,10 +339,11 @@ mod tests {
 
     #[test]
     fn normalizes_scores_to_the_unit_interval() {
-        assert_eq!(normalize_score(8, 8), 1.0);
-        assert_eq!(normalize_score(-8, 8), -1.0);
-        assert_eq!(normalize_score(2, 4), 0.5);
-        assert_eq!(normalize_score(0, 0), 0.0);
+        assert!(close(normalize_score(8.0, 8), 1.0));
+        assert!(close(normalize_score(-8.0, 8), -1.0));
+        assert!(close(normalize_score(2.0, 4), 0.5));
+        assert!(close(normalize_score(1.5, 3), 0.5));
+        assert!(close(normalize_score(0.0, 0), 0.0));
     }
 
     #[test]
