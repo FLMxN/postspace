@@ -7,10 +7,10 @@ pub enum Pole {
 }
 
 impl Pole {
-    pub const fn multiplier(self) -> i32 {
+    pub const fn multiplier(self) -> f64 {
         match self {
-            Self::Positive => 1,
-            Self::Negative => -1,
+            Self::Positive => 1.0,
+            Self::Negative => -1.0,
         }
     }
 }
@@ -33,168 +33,168 @@ const QUESTION_GROUPS: &[QuestionGroup] = &[
         axis: Axis::Market,
         pole: Pole::Positive,
         prompts: &[
-            "Should private companies be allowed to own and operate major utilities?",
-            "Should adults be able to start a business without obtaining a special government license?",
-            "Should all government-owned enterprises be transferred to private ownership?",
-            "Should all taxes on business profits and investment be abolished?",
-            "Should essential public services be privatized and run without regulatory oversight?",
-            "Should the state stay entirely out of setting prices and allocating basic goods?",
+            "Private firms should generally be free to set their own prices without asking a regulator.",
+            "Competition between private providers tends to serve consumers better than a public monopoly.",
+            "Most state-owned enterprises would do better under private ownership.",
+            "Lower taxes on business investment tend to raise wages over time.",
+            "People should be able to buy and sell ordinary goods and services without a licence.",
+            "Services like energy and transport usually improve when private firms can enter the market.",
         ],
     },
     QuestionGroup {
         axis: Axis::Market,
         pole: Pole::Negative,
         prompts: &[
-            "Should the state own all major industries and banks?",
-            "Should the government set all wages and prices across the economy?",
-            "Should healthcare be guaranteed through publicly funded providers?",
-            "Should higher taxes on large fortunes fund public services?",
-            "Should the government nationalize all strategic sectors and direct production?",
-            "Should every major utility and transport network be excluded from private ownership?",
+            "Water, power and public transport are better run as public utilities.",
+            "Government should set a legal floor on wages in low-paid sectors.",
+            "Some industries are too important to be left to private owners.",
+            "Public funding should guarantee healthcare access regardless of income.",
+            "Higher taxes on large fortunes are a reasonable way to pay for public services.",
+            "Rent controls are a fair response when housing becomes unaffordable.",
         ],
     },
     QuestionGroup {
         axis: Axis::Liberty,
         pole: Pole::Positive,
         prompts: &[
-            "Should people be allowed to criticize their government without legal punishment?",
-            "Should peaceful demonstrations be allowed without advance government approval?",
-            "Should adults be free to use any psychoactive substance without criminal penalty?",
-            "Should the government be barred from restricting any peaceful activity or voluntary exchange among adults?",
-            "Should adults be free to form any nonviolent private association, including armed defense groups, without government permission?",
-            "Should the state be forbidden from criminalizing essentially all consensual nonviolent acts between adults?",
+            "People should be free to criticise the government without legal consequences.",
+            "Peaceful protest should not require a permit from the authorities.",
+            "Adults should be able to take the drugs they choose, with treatment rather than prison for misuse.",
+            "Consensual personal and sexual choices should lie outside the scope of criminal law.",
+            "Courts should strike down speech restrictions that do not prevent concrete harm.",
+            "Police should need a warrant to read private messages and correspondence.",
         ],
     },
     QuestionGroup {
         axis: Axis::Liberty,
         pole: Pole::Negative,
         prompts: &[
-            "Should police be allowed to search a home without a warrant when they suspect a serious crime?",
-            "Should the government be allowed to detain people indefinitely without charge during a declared emergency?",
-            "Should the state require citizens to obtain permission before publishing any political opinion?",
-            "Should the government be able to censor media that criticizes its policies?",
-            "Should the state be empowered to suspend civil liberties and impose emergency rule without judicial review?",
-            "Should the government be allowed to ban political opposition entirely if it claims the public order is at risk?",
+            "Police should be able to search a home without a warrant when a serious crime is suspected.",
+            "In a declared emergency the state may hold suspects without charge for a limited period.",
+            "Publishing material that deliberately insults a religion should be prosecutable.",
+            "Authorities should be able to require a permit before large public gatherings.",
+            "During an epidemic or a war, restricting movement and assembly is a reasonable price.",
+            "Verified identity for social media accounts is a reasonable limit on anonymity.",
         ],
     },
     QuestionGroup {
         axis: Axis::Progressivism,
         pole: Pole::Positive,
         prompts: &[
-            "Should public schools teach that a person's gender identity may differ from their sex assigned at birth?",
-            "Should universities be allowed to consider race in admissions to address historic discrimination?",
-            "Should reparations be paid to descendants of enslaved and colonized peoples?",
-            "Should gender-affirming care be publicly funded and available to minors without parental consent?",
-            "Should the state require every institution to affirm each person's self-identified gender, even when it conflicts with biological sex?",
-            "Should public policy treat sex and gender categories as fluid social constructs, not biological facts?",
+            "Society benefits when gender roles are treated as a matter of personal choice.",
+            "Colonial history still shapes present inequalities and belongs in policy debate.",
+            "Immigration enriches the culture of the countries that receive it.",
+            "Public institutions should use the terms that the people concerned prefer for themselves.",
+            "Same-sex couples should have the same legal recognition as different-sex couples.",
+            "Universities should actively correct for the under-representation of disadvantaged groups.",
         ],
     },
     QuestionGroup {
         axis: Axis::Progressivism,
         pole: Pole::Negative,
         prompts: &[
-            "Should public schools teach that gender is determined by sex assigned at birth?",
-            "Should abortion be legal only in cases of rape, incest, or serious risk to the pregnant person's life?",
-            "Should same-sex couples be excluded from adopting children?",
-            "Should public schools be required to teach that traditional gender roles are morally superior?",
-            "Should biological sex be recognized as the sole legal basis for social policy and public accommodation?",
-            "Should any school or institution teaching gender ideology be denied public funding?",
+            "Public culture should keep inherited traditions rather than remake them.",
+            "Immigration should be limited where it outpaces the capacity to integrate newcomers.",
+            "Biological sex is a legal category that policy should treat as fixed.",
+            "Patriotism and a shared national story belong in civic education.",
+            "Stable two-parent households deserve explicit support in family policy.",
+            "Some cultural practices are incompatible with liberal norms and should not be accommodated.",
         ],
     },
     QuestionGroup {
         axis: Axis::Transhumanism,
         pole: Pole::Positive,
         prompts: &[
-            "Should military personnel be allowed to use neural implants that improve reaction time?",
-            "Should healthy adults be allowed to replace a healthy limb with a robotic one that increases strength?",
-            "Should healthy adults be allowed to edit their genes for cosmetic or performance traits without medical justification?",
-            "Should brain-computer implants be made available to children for cognitive enhancement with parental consent?",
-            "Should citizens be allowed to merge their minds with digital systems and AI networks for enhanced cognition?",
-            "Should the state subsidize radical bodily enhancement as a public good for citizens?",
+            "Extending the healthy human lifespan is a legitimate goal of medical research.",
+            "People should be free to add implants and prosthetics to their bodies by choice.",
+            "Cognitive enhancement through drugs or devices is no different in principle from education.",
+            "A mind copied or transferred to another substrate would still be the same person.",
+            "Selecting embryos to reduce the risk of disease is an acceptable use of medicine.",
+            "Humanity should expect to merge with, or be succeeded by, engineered minds.",
         ],
     },
     QuestionGroup {
         axis: Axis::Transhumanism,
         pole: Pole::Negative,
         prompts: &[
-            "Should parents be prohibited from selecting embryos for traits such as height or intelligence?",
-            "Should any medical procedure intended to enhance normal human abilities be prohibited by law?",
-            "Should international treaties ban all germline genetic engineering and human enhancement research?",
-            "Should brain-computer implants be restricted to people with a diagnosed medical need?",
-            "Should all non-therapeutic enhancement, including cosmetic gene editing, be illegal even for consenting adults?",
-            "Should governments ban any research that could produce human enhancement beyond treatment of disease?",
+            "There are modifications of human beings that should stay off limits, whatever individuals want.",
+            "Widespread genetic engineering of children would create inequalities that policy could not repair.",
+            "Medicine should aim to restore normal function rather than to exceed it.",
+            "A world without suffering and death would lose what gives human life its shape.",
+            "Deep dependence on complex technology makes a society fragile.",
+            "Editing the genes of embryos is a line that should stay closed for now.",
         ],
     },
     QuestionGroup {
         axis: Axis::Democracy,
         pole: Pole::Positive,
         prompts: &[
-            "Should political leaders be chosen through competitive elections rather than appointment?",
-            "Should governments be required to hold regular elections with multiple political parties?",
-            "Should political power be distributed among multiple branches of government to prevent abuse?",
-            "Should the media be free to criticize government policies without censorship?",
-            "Should citizens be able to directly propose and vote on binding laws through referendums?",
-            "Should political power be shared through citizen assemblies, sortition, and direct democratic mechanisms alongside elections?",
+            "Governments should be chosen in elections that the opposition has a real chance of winning.",
+            "Courts should be able to strike down laws that violate constitutional rights.",
+            "Local communities should decide the matters that mainly affect them.",
+            "Losing an election means giving up office.",
+            "Referendums are a legitimate way to settle major constitutional questions.",
+            "A press free of state control is a necessary check on government.",
         ],
     },
     QuestionGroup {
         axis: Axis::Democracy,
         pole: Pole::Negative,
         prompts: &[
-            "Should a strong leader be able to make decisions without being constrained by elections?",
-            "Should the ruling party be allowed to control all branches of government?",
-            "Should elections be suspended if they threaten national stability?",
-            "Should political power be concentrated in a single leader or party without checks?",
-            "Should the state be allowed to suspend the constitution and rule by emergency decree indefinitely?",
-            "Should political competition be permanently abolished in favor of a single-party order?",
+            "Some decisions are too important to be left to the voters.",
+            "A leader with a clear mandate should be able to override parliament when it blocks reform.",
+            "On technical questions, expert administration produces better outcomes than elected assemblies.",
+            "Judicial review of legislation mainly obstructs competent government.",
+            "Competition between parties can weaken the state, and unity of command helps it act.",
+            "In a crisis a single decisive executive beats negotiation between many veto players.",
         ],
     },
     QuestionGroup {
-        axis: Axis::Delusionality,
+        axis: Axis::Obscurity,
         pole: Pole::Positive,
         prompts: &[
-            "Is political theory more valuable when it deliberately breaks with ordinary language and familiar categories?",
-            "Should political movements embrace ideas that seem impossible or incoherent by today's standards?",
-            "Can contradictions be more politically illuminating than a consistent, practical program?",
-            "Should political ideas be allowed to remain deliberately ambiguous rather than made accessible to everyone?",
-            "Should political theory deliberately weaponize confusion to dismantle consensus reality?",
-            "Should political discourse value incommunicability and radical opacity over any demand for public clarity?",
+            "Political theory is most valuable when it breaks with ordinary language.",
+            "Contradictions inside a theory can reveal more than a tidy programme.",
+            "Some political truths cannot be put into plain language.",
+            "A movement that makes itself fully legible to the state loses something important.",
+            "Ambiguity in political concepts is a resource rather than a defect.",
+            "Provocation that unsettles consensus can be politically productive.",
         ],
     },
     QuestionGroup {
-        axis: Axis::Delusionality,
+        axis: Axis::Obscurity,
         pole: Pole::Negative,
         prompts: &[
-            "Should political arguments use clear language that ordinary people can readily understand?",
-            "Is it important for political movements to explain how their plans would be implemented?",
-            "Should political leaders avoid promises that cannot be supported by evidence?",
-            "Should political movements prioritize achievable improvements over abstract visions?",
-            "Should all political proposals be judged primarily by measurable social outcomes rather than moral intuition?",
-            "Should every policy be required to come with a concrete implementation plan before it is considered legitimate?",
+            "Political arguments should be written so that a general reader can follow them.",
+            "A movement's proposals should be specific enough to be tested against outcomes.",
+            "Public figures should avoid claims that evidence cannot support.",
+            "Jargon usually hides the absence of an argument.",
+            "Being boring and clear is a virtue in political writing.",
+            "Proposals that nobody could implement should be labelled as such.",
         ],
     },
     QuestionGroup {
         axis: Axis::Revolutionism,
         pole: Pole::Positive,
         prompts: &[
-            "Should people organize to replace the existing political and economic order rather than gradually reform it?",
-            "Can revolutionary change be justified when institutions block meaningful progress?",
-            "Should a movement reject compromise if it would preserve the existing system?",
-            "Is dismantling deeply unjust institutions preferable to trying to improve them incrementally?",
-            "Should a movement aim to abolish the existing state and replace it with an entirely new social order?",
-            "Should a movement embrace temporary chaos if it makes the existing order impossible to restore?",
+            "Entrenched institutions rarely reform themselves from the inside.",
+            "A system that produces persistent injustice should be replaced rather than patched.",
+            "Political change comes from confrontation more often than from negotiation.",
+            "Constitutional rules should not shield a failing order from being overturned.",
+            "Mass mobilisation achieves more than lobbying and litigation.",
+            "When legal channels are closed, resistance outside the law becomes legitimate.",
         ],
     },
     QuestionGroup {
         axis: Axis::Revolutionism,
         pole: Pole::Negative,
         prompts: &[
-            "Should political change usually happen through gradual reforms within existing institutions?",
-            "Are lasting improvements more likely when built through incremental policy changes?",
-            "Are negotiated compromises generally preferable to attempts to overthrow the system?",
-            "Should political movements focus on achievable policy changes rather than replacing the entire order?",
-            "Should movement strategy prioritize stability and institutional continuity over any revolutionary rupture?",
-            "Should activists reject revolutionary tactics as irresponsible except when all incremental options are exhausted?",
+            "Change through existing institutions lasts longer than a rupture.",
+            "Incremental policy wins compound faster than revolutionary resets.",
+            "Negotiated compromise is preferable to confrontation when both are available.",
+            "Movements should aim at winnable reforms rather than total transformation.",
+            "Stability keeps its value even when the status quo is unjust.",
+            "Revolutions usually cost more than they deliver.",
         ],
     },
 ];
@@ -210,4 +210,74 @@ pub fn all_questions() -> Vec<Question> {
             })
         })
         .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{all_questions, Pole};
+    use crate::axis::Axis;
+
+    /// Wording the audit flagged: absolute quantifiers push a statement from
+    /// "a position one can hold" to "a position nobody sane can reject", which
+    /// flattens the response distribution instead of measuring it.
+    const FORBIDDEN: [&str; 10] = [
+        " all ",
+        " every ",
+        " only ",
+        " none ",
+        " never ",
+        " always ",
+        " any ",
+        " entire",
+        " sole ",
+        " nothing ",
+    ];
+
+    const QUESTIONS_JSON: &str = include_str!("questions.json");
+    const QUESTIONS_RU_JSON: &str = include_str!("questions.ru.json");
+
+    #[test]
+    fn bank_is_balanced() {
+        let questions = all_questions();
+        assert_eq!(questions.len(), 84);
+        for axis in Axis::ALL {
+            let on_axis = questions.iter().filter(|q| q.axis == axis).count();
+            assert_eq!(on_axis, 12, "{} has {} items", axis.name(), on_axis);
+            for pole in [Pole::Positive, Pole::Negative] {
+                let count = questions
+                    .iter()
+                    .filter(|q| q.axis == axis && q.pole == pole)
+                    .count();
+                assert_eq!(count, 6, "{} {:?} has {} items", axis.name(), pole, count);
+            }
+        }
+    }
+
+    #[test]
+    fn prompts_avoid_absolutist_quantifiers() {
+        for question in all_questions() {
+            let text = format!(" {} ", question.text.to_lowercase());
+            for word in FORBIDDEN {
+                assert!(
+                    !text.contains(word),
+                    "{}: {:?} reads as an absolute claim ({word:?})",
+                    question.axis.name(),
+                    question.text
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn questions_json_matches_the_rust_bank() {
+        for question in all_questions() {
+            assert!(
+                QUESTIONS_JSON.contains(question.text),
+                "questions.json is out of sync: {}",
+                question.text
+            );
+        }
+        assert_eq!(QUESTIONS_JSON.matches("\"text\"").count(), 84);
+        assert_eq!(QUESTIONS_RU_JSON.lines().filter(|l| l.starts_with("  \"")).count(), 84);
+    }
 }

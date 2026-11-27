@@ -5,7 +5,7 @@ pub enum Axis {
     Progressivism,
     Transhumanism,
     Democracy,
-    Delusionality,
+    Obscurity,
     Revolutionism,
 }
 
@@ -16,7 +16,7 @@ impl Axis {
         Self::Progressivism,
         Self::Transhumanism,
         Self::Democracy,
-        Self::Delusionality,
+        Self::Obscurity,
         Self::Revolutionism,
     ];
 
@@ -27,7 +27,7 @@ impl Axis {
             Self::Progressivism => 2,
             Self::Transhumanism => 3,
             Self::Democracy => 4,
-            Self::Delusionality => 5,
+            Self::Obscurity => 5,
             Self::Revolutionism => 6,
         }
     }
@@ -39,7 +39,7 @@ impl Axis {
             Self::Progressivism => "Progressivism",
             Self::Transhumanism => "Transhumanism",
             Self::Democracy => "Democracy",
-            Self::Delusionality => "Conformism",
+            Self::Obscurity => "Obscurantism",
             Self::Revolutionism => "Revolutionism",
         }
     }
@@ -51,7 +51,7 @@ impl Axis {
             Self::Progressivism => "progressive",
             Self::Transhumanism => "enhancement",
             Self::Democracy => "democracy",
-            Self::Delusionality => "post-structuralist",
+            Self::Obscurity => "obscurantist",
             Self::Revolutionism => "revolution",
         }
     }
@@ -63,7 +63,7 @@ impl Axis {
             Self::Progressivism => "traditionalist",
             Self::Transhumanism => "naturalist",
             Self::Democracy => "autocracy",
-            Self::Delusionality => "conventional",
+            Self::Obscurity => "plain-speaking",
             Self::Revolutionism => "reformism",
         }
     }

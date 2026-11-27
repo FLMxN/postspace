@@ -2,421 +2,421 @@
   {
     "axis": 0,
     "pole": 1,
-    "text": "Should private companies be allowed to own and operate major utilities?"
+    "text": "Private firms should generally be free to set their own prices without asking a regulator."
   },
   {
     "axis": 0,
     "pole": 1,
-    "text": "Should adults be able to start a business without obtaining a special government license?"
+    "text": "Competition between private providers tends to serve consumers better than a public monopoly."
   },
   {
     "axis": 0,
     "pole": 1,
-    "text": "Should all government-owned enterprises be transferred to private ownership?"
+    "text": "Most state-owned enterprises would do better under private ownership."
   },
   {
     "axis": 0,
     "pole": 1,
-    "text": "Should all taxes on business profits and investment be abolished?"
+    "text": "Lower taxes on business investment tend to raise wages over time."
   },
   {
     "axis": 0,
     "pole": 1,
-    "text": "Should essential public services be privatized and run without regulatory oversight?"
+    "text": "People should be able to buy and sell ordinary goods and services without a licence."
   },
   {
     "axis": 0,
     "pole": 1,
-    "text": "Should the state stay entirely out of setting prices and allocating basic goods?"
+    "text": "Services like energy and transport usually improve when private firms can enter the market."
   },
   {
     "axis": 0,
     "pole": -1,
-    "text": "Should the state own all major industries and banks?"
+    "text": "Water, power and public transport are better run as public utilities."
   },
   {
     "axis": 0,
     "pole": -1,
-    "text": "Should the government set all wages and prices across the economy?"
+    "text": "Government should set a legal floor on wages in low-paid sectors."
   },
   {
     "axis": 0,
     "pole": -1,
-    "text": "Should healthcare be guaranteed through publicly funded providers?"
+    "text": "Some industries are too important to be left to private owners."
   },
   {
     "axis": 0,
     "pole": -1,
-    "text": "Should higher taxes on large fortunes fund public services?"
+    "text": "Public funding should guarantee healthcare access regardless of income."
   },
   {
     "axis": 0,
     "pole": -1,
-    "text": "Should the government nationalize all strategic sectors and direct production?"
+    "text": "Higher taxes on large fortunes are a reasonable way to pay for public services."
   },
   {
     "axis": 0,
     "pole": -1,
-    "text": "Should every major utility and transport network be excluded from private ownership?"
+    "text": "Rent controls are a fair response when housing becomes unaffordable."
   },
   {
     "axis": 1,
     "pole": 1,
-    "text": "Should people be allowed to criticize their government without legal punishment?"
+    "text": "People should be free to criticise the government without legal consequences."
   },
   {
     "axis": 1,
     "pole": 1,
-    "text": "Should peaceful demonstrations be allowed without advance government approval?"
+    "text": "Peaceful protest should not require a permit from the authorities."
   },
   {
     "axis": 1,
     "pole": 1,
-    "text": "Should adults be free to use any psychoactive substance without criminal penalty?"
+    "text": "Adults should be able to take the drugs they choose, with treatment rather than prison for misuse."
   },
   {
     "axis": 1,
     "pole": 1,
-    "text": "Should the government be barred from restricting any peaceful activity or voluntary exchange among adults?"
+    "text": "Consensual personal and sexual choices should lie outside the scope of criminal law."
   },
   {
     "axis": 1,
     "pole": 1,
-    "text": "Should adults be free to form any nonviolent private association, including armed defense groups, without government permission?"
+    "text": "Courts should strike down speech restrictions that do not prevent concrete harm."
   },
   {
     "axis": 1,
     "pole": 1,
-    "text": "Should the state be forbidden from criminalizing essentially all consensual nonviolent acts between adults?"
+    "text": "Police should need a warrant to read private messages and correspondence."
   },
   {
     "axis": 1,
     "pole": -1,
-    "text": "Should police be allowed to search a home without a warrant when they suspect a serious crime?"
+    "text": "Police should be able to search a home without a warrant when a serious crime is suspected."
   },
   {
     "axis": 1,
     "pole": -1,
-    "text": "Should the government be allowed to detain people indefinitely without charge during a declared emergency?"
+    "text": "In a declared emergency the state may hold suspects without charge for a limited period."
   },
   {
     "axis": 1,
     "pole": -1,
-    "text": "Should the state require citizens to obtain permission before publishing any political opinion?"
+    "text": "Publishing material that deliberately insults a religion should be prosecutable."
   },
   {
     "axis": 1,
     "pole": -1,
-    "text": "Should the government be able to censor media that criticizes its policies?"
+    "text": "Authorities should be able to require a permit before large public gatherings."
   },
   {
     "axis": 1,
     "pole": -1,
-    "text": "Should the state be empowered to suspend civil liberties and impose emergency rule without judicial review?"
+    "text": "During an epidemic or a war, restricting movement and assembly is a reasonable price."
   },
   {
     "axis": 1,
     "pole": -1,
-    "text": "Should the government be allowed to ban political opposition entirely if it claims the public order is at risk?"
+    "text": "Verified identity for social media accounts is a reasonable limit on anonymity."
   },
   {
     "axis": 2,
     "pole": 1,
-    "text": "Should public schools teach that a person's gender identity may differ from their sex assigned at birth?"
+    "text": "Society benefits when gender roles are treated as a matter of personal choice."
   },
   {
     "axis": 2,
     "pole": 1,
-    "text": "Should universities be allowed to consider race in admissions to address historic discrimination?"
+    "text": "Colonial history still shapes present inequalities and belongs in policy debate."
   },
   {
     "axis": 2,
     "pole": 1,
-    "text": "Should reparations be paid to descendants of enslaved and colonized peoples?"
+    "text": "Immigration enriches the culture of the countries that receive it."
   },
   {
     "axis": 2,
     "pole": 1,
-    "text": "Should gender-affirming care be publicly funded and available to minors without parental consent?"
+    "text": "Public institutions should use the terms that the people concerned prefer for themselves."
   },
   {
     "axis": 2,
     "pole": 1,
-    "text": "Should the state require every institution to affirm each person's self-identified gender, even when it conflicts with biological sex?"
+    "text": "Same-sex couples should have the same legal recognition as different-sex couples."
   },
   {
     "axis": 2,
     "pole": 1,
-    "text": "Should public policy treat sex and gender categories as fluid social constructs, not biological facts?"
+    "text": "Universities should actively correct for the under-representation of disadvantaged groups."
   },
   {
     "axis": 2,
     "pole": -1,
-    "text": "Should public schools teach that gender is determined by sex assigned at birth?"
+    "text": "Public culture should keep inherited traditions rather than remake them."
   },
   {
     "axis": 2,
     "pole": -1,
-    "text": "Should abortion be legal only in cases of rape, incest, or serious risk to the pregnant person's life?"
+    "text": "Immigration should be limited where it outpaces the capacity to integrate newcomers."
   },
   {
     "axis": 2,
     "pole": -1,
-    "text": "Should same-sex couples be excluded from adopting children?"
+    "text": "Biological sex is a legal category that policy should treat as fixed."
   },
   {
     "axis": 2,
     "pole": -1,
-    "text": "Should public schools be required to teach that traditional gender roles are morally superior?"
+    "text": "Patriotism and a shared national story belong in civic education."
   },
   {
     "axis": 2,
     "pole": -1,
-    "text": "Should biological sex be recognized as the sole legal basis for social policy and public accommodation?"
+    "text": "Stable two-parent households deserve explicit support in family policy."
   },
   {
     "axis": 2,
     "pole": -1,
-    "text": "Should any school or institution teaching gender ideology be denied public funding?"
+    "text": "Some cultural practices are incompatible with liberal norms and should not be accommodated."
   },
   {
     "axis": 3,
     "pole": 1,
-    "text": "Should military personnel be allowed to use neural implants that improve reaction time?"
+    "text": "Extending the healthy human lifespan is a legitimate goal of medical research."
   },
   {
     "axis": 3,
     "pole": 1,
-    "text": "Should healthy adults be allowed to replace a healthy limb with a robotic one that increases strength?"
+    "text": "People should be free to add implants and prosthetics to their bodies by choice."
   },
   {
     "axis": 3,
     "pole": 1,
-    "text": "Should healthy adults be allowed to edit their genes for cosmetic or performance traits without medical justification?"
+    "text": "Cognitive enhancement through drugs or devices is no different in principle from education."
   },
   {
     "axis": 3,
     "pole": 1,
-    "text": "Should brain-computer implants be made available to children for cognitive enhancement with parental consent?"
+    "text": "A mind copied or transferred to another substrate would still be the same person."
   },
   {
     "axis": 3,
     "pole": 1,
-    "text": "Should citizens be allowed to merge their minds with digital systems and AI networks for enhanced cognition?"
+    "text": "Selecting embryos to reduce the risk of disease is an acceptable use of medicine."
   },
   {
     "axis": 3,
     "pole": 1,
-    "text": "Should the state subsidize radical bodily enhancement as a public good for citizens?"
+    "text": "Humanity should expect to merge with, or be succeeded by, engineered minds."
   },
   {
     "axis": 3,
     "pole": -1,
-    "text": "Should parents be prohibited from selecting embryos for traits such as height or intelligence?"
+    "text": "There are modifications of human beings that should stay off limits, whatever individuals want."
   },
   {
     "axis": 3,
     "pole": -1,
-    "text": "Should any medical procedure intended to enhance normal human abilities be prohibited by law?"
+    "text": "Widespread genetic engineering of children would create inequalities that policy could not repair."
   },
   {
     "axis": 3,
     "pole": -1,
-    "text": "Should international treaties ban all germline genetic engineering and human enhancement research?"
+    "text": "Medicine should aim to restore normal function rather than to exceed it."
   },
   {
     "axis": 3,
     "pole": -1,
-    "text": "Should brain-computer implants be restricted to people with a diagnosed medical need?"
+    "text": "A world without suffering and death would lose what gives human life its shape."
   },
   {
     "axis": 3,
     "pole": -1,
-    "text": "Should all non-therapeutic enhancement, including cosmetic gene editing, be illegal even for consenting adults?"
+    "text": "Deep dependence on complex technology makes a society fragile."
   },
   {
     "axis": 3,
     "pole": -1,
-    "text": "Should governments ban any research that could produce human enhancement beyond treatment of disease?"
+    "text": "Editing the genes of embryos is a line that should stay closed for now."
   },
   {
     "axis": 4,
     "pole": 1,
-    "text": "Should political leaders be chosen through competitive elections rather than appointment?"
+    "text": "Governments should be chosen in elections that the opposition has a real chance of winning."
   },
   {
     "axis": 4,
     "pole": 1,
-    "text": "Should governments be required to hold regular elections with multiple political parties?"
+    "text": "Courts should be able to strike down laws that violate constitutional rights."
   },
   {
     "axis": 4,
     "pole": 1,
-    "text": "Should political power be distributed among multiple branches of government to prevent abuse?"
+    "text": "Local communities should decide the matters that mainly affect them."
   },
   {
     "axis": 4,
     "pole": 1,
-    "text": "Should the media be free to criticize government policies without censorship?"
+    "text": "Losing an election means giving up office."
   },
   {
     "axis": 4,
     "pole": 1,
-    "text": "Should citizens be able to directly propose and vote on binding laws through referendums?"
+    "text": "Referendums are a legitimate way to settle major constitutional questions."
   },
   {
     "axis": 4,
     "pole": 1,
-    "text": "Should political power be shared through citizen assemblies, sortition, and direct democratic mechanisms alongside elections?"
+    "text": "A press free of state control is a necessary check on government."
   },
   {
     "axis": 4,
     "pole": -1,
-    "text": "Should a strong leader be able to make decisions without being constrained by elections?"
+    "text": "Some decisions are too important to be left to the voters."
   },
   {
     "axis": 4,
     "pole": -1,
-    "text": "Should the ruling party be allowed to control all branches of government?"
+    "text": "A leader with a clear mandate should be able to override parliament when it blocks reform."
   },
   {
     "axis": 4,
     "pole": -1,
-    "text": "Should elections be suspended if they threaten national stability?"
+    "text": "On technical questions, expert administration produces better outcomes than elected assemblies."
   },
   {
     "axis": 4,
     "pole": -1,
-    "text": "Should political power be concentrated in a single leader or party without checks?"
+    "text": "Judicial review of legislation mainly obstructs competent government."
   },
   {
     "axis": 4,
     "pole": -1,
-    "text": "Should the state be allowed to suspend the constitution and rule by emergency decree indefinitely?"
+    "text": "Competition between parties can weaken the state, and unity of command helps it act."
   },
   {
     "axis": 4,
     "pole": -1,
-    "text": "Should political competition be permanently abolished in favor of a single-party order?"
+    "text": "In a crisis a single decisive executive beats negotiation between many veto players."
   },
   {
     "axis": 5,
     "pole": 1,
-    "text": "Is political theory more valuable when it deliberately breaks with ordinary language and familiar categories?"
+    "text": "Political theory is most valuable when it breaks with ordinary language."
   },
   {
     "axis": 5,
     "pole": 1,
-    "text": "Should political movements embrace ideas that seem impossible or incoherent by today's standards?"
+    "text": "Contradictions inside a theory can reveal more than a tidy programme."
   },
   {
     "axis": 5,
     "pole": 1,
-    "text": "Can contradictions be more politically illuminating than a consistent, practical program?"
+    "text": "Some political truths cannot be put into plain language."
   },
   {
     "axis": 5,
     "pole": 1,
-    "text": "Should political ideas be allowed to remain deliberately ambiguous rather than made accessible to everyone?"
+    "text": "A movement that makes itself fully legible to the state loses something important."
   },
   {
     "axis": 5,
     "pole": 1,
-    "text": "Should political theory deliberately weaponize confusion to dismantle consensus reality?"
+    "text": "Ambiguity in political concepts is a resource rather than a defect."
   },
   {
     "axis": 5,
     "pole": 1,
-    "text": "Should political discourse value incommunicability and radical opacity over any demand for public clarity?"
+    "text": "Provocation that unsettles consensus can be politically productive."
   },
   {
     "axis": 5,
     "pole": -1,
-    "text": "Should political arguments use clear language that ordinary people can readily understand?"
+    "text": "Political arguments should be written so that a general reader can follow them."
   },
   {
     "axis": 5,
     "pole": -1,
-    "text": "Is it important for political movements to explain how their plans would be implemented?"
+    "text": "A movement's proposals should be specific enough to be tested against outcomes."
   },
   {
     "axis": 5,
     "pole": -1,
-    "text": "Should political leaders avoid promises that cannot be supported by evidence?"
+    "text": "Public figures should avoid claims that evidence cannot support."
   },
   {
     "axis": 5,
     "pole": -1,
-    "text": "Should political movements prioritize achievable improvements over abstract visions?"
+    "text": "Jargon usually hides the absence of an argument."
   },
   {
     "axis": 5,
     "pole": -1,
-    "text": "Should all political proposals be judged primarily by measurable social outcomes rather than moral intuition?"
+    "text": "Being boring and clear is a virtue in political writing."
   },
   {
     "axis": 5,
     "pole": -1,
-    "text": "Should every policy be required to come with a concrete implementation plan before it is considered legitimate?"
+    "text": "Proposals that nobody could implement should be labelled as such."
   },
   {
     "axis": 6,
     "pole": 1,
-    "text": "Should people organize to replace the existing political and economic order rather than gradually reform it?"
+    "text": "Entrenched institutions rarely reform themselves from the inside."
   },
   {
     "axis": 6,
     "pole": 1,
-    "text": "Can revolutionary change be justified when institutions block meaningful progress?"
+    "text": "A system that produces persistent injustice should be replaced rather than patched."
   },
   {
     "axis": 6,
     "pole": 1,
-    "text": "Should a movement reject compromise if it would preserve the existing system?"
+    "text": "Political change comes from confrontation more often than from negotiation."
   },
   {
     "axis": 6,
     "pole": 1,
-    "text": "Is dismantling deeply unjust institutions preferable to trying to improve them incrementally?"
+    "text": "Constitutional rules should not shield a failing order from being overturned."
   },
   {
     "axis": 6,
     "pole": 1,
-    "text": "Should a movement aim to abolish the existing state and replace it with an entirely new social order?"
+    "text": "Mass mobilisation achieves more than lobbying and litigation."
   },
   {
     "axis": 6,
     "pole": 1,
-    "text": "Should a movement embrace temporary chaos if it makes the existing order impossible to restore?"
+    "text": "When legal channels are closed, resistance outside the law becomes legitimate."
   },
   {
     "axis": 6,
     "pole": -1,
-    "text": "Should political change usually happen through gradual reforms within existing institutions?"
+    "text": "Change through existing institutions lasts longer than a rupture."
   },
   {
     "axis": 6,
     "pole": -1,
-    "text": "Are lasting improvements more likely when built through incremental policy changes?"
+    "text": "Incremental policy wins compound faster than revolutionary resets."
   },
   {
     "axis": 6,
     "pole": -1,
-    "text": "Are negotiated compromises generally preferable to attempts to overthrow the system?"
+    "text": "Negotiated compromise is preferable to confrontation when both are available."
   },
   {
     "axis": 6,
     "pole": -1,
-    "text": "Should political movements focus on achievable policy changes rather than replacing the entire order?"
+    "text": "Movements should aim at winnable reforms rather than total transformation."
   },
   {
     "axis": 6,
     "pole": -1,
-    "text": "Should movement strategy prioritize stability and institutional continuity over any revolutionary rupture?"
+    "text": "Stability keeps its value even when the status quo is unjust."
   },
   {
     "axis": 6,
     "pole": -1,
-    "text": "Should activists reject revolutionary tactics as irresponsible except when all incremental options are exhausted?"
+    "text": "Revolutions usually cost more than they deliver."
   }
 ]
