@@ -27,3 +27,5 @@ body,.app-shell{background:#08070d;color:#fff}
 .tag-list .idea-tag{background:#38285a;color:#fff}.disclaimer{border-color:#44365f}.figure-row{border-color:#44365f}.figure-meter{background:#44365f}.figure-meter i{background:#ff69b4}.figure-row>b{color:#fff}.result-bottom{border-color:#44365f}.custom-note button{color:#ff69b4}.range::-webkit-slider-runnable-track,.range::-moz-range-track{background:#665284}
 @media(max-width:640px){.avatar-stack span{border-color:#08070d;background:#38285a;color:#fff}.avatar-stack span:nth-child(2){background:#542b92}.avatar-stack span:nth-child(3){background:#6e477e}}
 .lede,.home h1 span,.result-heading h1 span,.empty-match,.preview-more{color:#b7aad3}.avatar-stack span{border-color:#08070d;background:#38285a;color:#fff}.avatar-stack span:nth-child(2){background:#542b92}.avatar-stack span:nth-child(3){background:#6e477e}.eyebrow-index{color:#806b9f}.art-coordinates{color:#8e7ca9}
+
+.skip-button{margin-top:12px;border:0;background:none;padding:0;color:#b7aad3;font:11px Geist,sans-serif;text-decoration:underline;cursor:pointer}.skip-button:hover{color:#ff69b4}
