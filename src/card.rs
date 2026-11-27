@@ -1,4 +1,4 @@
-use std::{error::Error, fs, path::PathBuf};
+use std::{error::Error, fs, path::PathBuf, sync::OnceLock};
 
 use plotters::{prelude::*, style::FontStyle};
 
@@ -12,6 +12,37 @@ const TEXT: RGBColor = RGBColor(255, 255, 255);
 const MUTED: RGBColor = RGBColor(183, 170, 211);
 const POSITIVE: RGBColor = RGBColor(255, 105, 180);
 const NEGATIVE: RGBColor = RGBColor(160, 115, 255);
+
+/// Thousands of Android and Linux boxes have no fontconfig alias resolution:
+/// font-kit reads `/system/fonts` directly, so a literal "sans-serif" name is
+/// not guaranteed to exist. Probe the usual suspects once and keep the first
+/// family the backend can actually rasterise.
+fn font_family() -> &'static str {
+    static FAMILY: OnceLock<&'static str> = OnceLock::new();
+    FAMILY.get_or_init(|| {
+        const CANDIDATES: &[&str] = &[
+            "Roboto",
+            "DejaVu Sans",
+            "Noto Sans",
+            "Liberation Sans",
+            "Helvetica",
+            "Arial",
+            "sans-serif",
+        ];
+        let mut probe = [0u8; 8 * 8 * 3];
+        CANDIDATES
+            .iter()
+            .copied()
+            .find(|family| font_is_available(family, &mut probe))
+            .unwrap_or("sans-serif")
+    })
+}
+
+fn font_is_available(family: &str, buffer: &mut [u8]) -> bool {
+    let area = BitMapBackend::with_buffer(buffer, (8, 8)).into_drawing_area();
+    area.draw(&Text::new("A", (0, 0), (family, 7).into_font()))
+        .is_ok()
+}
 
 pub fn render(
     token: &str,
@@ -28,7 +59,7 @@ pub fn render(
         root.draw(&Text::new(
             "POSTSPACE  /  POLITICAL PROFILE",
             (72, 76),
-            ("sans-serif", 30)
+            (font_family(), 30)
                 .into_font()
                 .style(FontStyle::Bold)
                 .color(&MUTED),
@@ -36,7 +67,7 @@ pub fn render(
         root.draw(&Text::new(
             token,
             (72, 160),
-            ("sans-serif", 64)
+            (font_family(), 64)
                 .into_font()
                 .style(FontStyle::Bold)
                 .color(&TEXT),
@@ -44,7 +75,7 @@ pub fn render(
         root.draw(&Text::new(
             "A snapshot from your answers",
             (76, 220),
-            ("sans-serif", 28).into_font().color(&MUTED),
+            (font_family(), 28).into_font().color(&MUTED),
         ))?;
         root.draw(&PathElement::new(
             vec![(72, 270), (1128, 270)],
@@ -60,7 +91,7 @@ pub fn render(
             root.draw(&Text::new(
                 axis.name(),
                 (122, top - 20),
-                ("sans-serif", 32)
+                (font_family(), 32)
                     .into_font()
                     .style(FontStyle::Bold)
                     .color(&TEXT),
@@ -68,7 +99,7 @@ pub fn render(
             root.draw(&Text::new(
                 format!("{value:+.2}"),
                 (1070, top - 20),
-                ("sans-serif", 28).into_font().color(&color),
+                (font_family(), 28).into_font().color(&color),
             ))?;
             root.draw(&Rectangle::new(
                 [(track_left, top + 20), (track_right, top + 38)],
@@ -93,12 +124,12 @@ pub fn render(
             root.draw(&Text::new(
                 axis.negative_pole(),
                 (122, top + 50),
-                ("sans-serif", 24).into_font().color(&MUTED),
+                (font_family(), 24).into_font().color(&MUTED),
             ))?;
             root.draw(&Text::new(
                 axis.positive_pole(),
                 (1000, top + 50),
-                ("sans-serif", 24).into_font().color(&MUTED),
+                (font_family(), 24).into_font().color(&MUTED),
             ))?;
         }
 
@@ -109,7 +140,7 @@ pub fn render(
         root.draw(&Text::new(
             "POSSIBLE IDEOLOGICAL OVERLAPS",
             (72, 1002),
-            ("sans-serif", 48)
+            (font_family(), 48)
                 .into_font()
                 .style(FontStyle::Bold)
                 .color(&TEXT),
@@ -118,21 +149,21 @@ pub fn render(
             root.draw(&Text::new(
                 "No exact labels matched this profile.",
                 (76, 1060),
-                ("sans-serif", 24).into_font().color(&MUTED),
+                (font_family(), 24).into_font().color(&MUTED),
             ))?;
         } else {
             for (index, idea) in matched_ideas.iter().take(5).enumerate() {
                 root.draw(&Text::new(
                     *idea,
                     (76, 1060 + index as i32 * 38),
-                    ("sans-serif", 32).into_font().color(&TEXT),
+                    (font_family(), 32).into_font().color(&TEXT),
                 ))?;
             }
             if matched_ideas.len() > 5 {
                 root.draw(&Text::new(
                     format!("+ {} more", matched_ideas.len() - 5),
                     (76, 1060 + 5 * 38),
-                    ("sans-serif", 21).into_font().color(&MUTED),
+                    (font_family(), 21).into_font().color(&MUTED),
                 ))?;
             }
         }
@@ -144,7 +175,7 @@ pub fn render(
         root.draw(&Text::new(
             "CLOSEST FIGURES",
             (72, 1358),
-            ("sans-serif", 30)
+            (font_family(), 30)
                 .into_font()
                 .style(FontStyle::Bold)
                 .color(&TEXT),
@@ -154,18 +185,18 @@ pub fn render(
             root.draw(&Text::new(
                 format!("{}. {}", index + 1, figure.name),
                 (76, y),
-                ("sans-serif", 26).into_font().color(&TEXT),
+                (font_family(), 26).into_font().color(&TEXT),
             ))?;
             root.draw(&Text::new(
                 format!("{similarity:.0}%"),
                 (1040, y),
-                ("sans-serif", 26).into_font().color(&POSITIVE),
+                (font_family(), 26).into_font().color(&POSITIVE),
             ))?;
         }
         root.draw(&Text::new(
             "A playful comparison, not a scientific assessment.",
             (76, 1570),
-            ("sans-serif", 19).into_font().color(&MUTED),
+            (font_family(), 19).into_font().color(&MUTED),
         ))?;
         root.present()?;
     }
