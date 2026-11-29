@@ -254,9 +254,11 @@ fn parse_vector_args(args: &[String]) -> Result<Option<[f64; Axis::ALL.len()]>, 
 }
 
 fn print_usage() {
-    println!(
-        "Usage: postspace [--vector <market> <liberty> <progressivism> <transhumanism> <democracy> <obscurantism> <revolutionism>]"
-    );
+    let coords: Vec<String> = Axis::ALL
+        .iter()
+        .map(|axis| format!("<{}>", axis.name().to_lowercase()))
+        .collect();
+    println!("Usage: postspace [--vector {}]", coords.join(" "));
     println!("Without arguments, start the interactive quiz. Use --help for this message.");
 }
 
@@ -333,8 +335,8 @@ mod tests {
     }
 
     #[test]
-    fn question_bank_has_eighty_four_questions() {
-        assert_eq!(all_questions().len(), 84);
+    fn question_bank_has_eighty_questions() {
+        assert_eq!(all_questions().len(), 80);
     }
 
     #[test]
@@ -348,14 +350,14 @@ mod tests {
 
     #[test]
     fn parses_vector_arguments_and_rejects_invalid_coordinates() {
-        let args = ["--vector", "0.2", "-0.4", "0", "0.8", "-1", "0.5", "-0.25"].map(String::from);
+        let args = ["--vector", "0.2", "-0.4", "0.8", "-1", "0.5"].map(String::from);
         assert_eq!(
             parse_vector_args(&args),
-            Ok(Some([0.2, -0.4, 0.0, 0.8, -1.0, 0.5, -0.25]))
+            Ok(Some([0.2, -0.4, 0.8, -1.0, 0.5]))
         );
         assert_eq!(parse_vector_args(&[]), Ok(None));
 
-        let out_of_range = ["--vector", "0", "0", "1.1", "0", "0", "0", "0"].map(String::from);
+        let out_of_range = ["--vector", "0", "0", "1.1", "0", "0"].map(String::from);
         assert!(parse_vector_args(&out_of_range).is_err());
 
         let wrong_count = ["--vector", "0", "0"].map(String::from);

@@ -228,7 +228,7 @@ mod tests {
     #[test]
     fn renders_portrait_result_card() {
         let token = format!("card-test-{}", std::process::id());
-        let path = render(&token, &[0.2, -0.4, 0.0, 0.8, -1.0, 0.3, -0.6], &[], &[])
+        let path = render(&token, &[0.2, -0.4, 0.4, 0.3, -0.6], &[], &[])
             .expect("result card should render");
         let png = fs::read(&path).expect("rendered card should exist");
         assert!(png.starts_with(b"\x89PNG\r\n\x1a\n"));

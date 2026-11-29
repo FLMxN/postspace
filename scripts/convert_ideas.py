@@ -9,7 +9,7 @@ import sys
 ROOT = 'src'
 IDEA_RE = re.compile(r'Idea \{ name: "([^"]+)", family: "([^"]+)", conds: &\[(.*)\] \},')
 COND_RE = re.compile(r'\((\d), (true|false), Cmp::(\w+), (-?[\d.]+)\)')
-PLOT_RE = re.compile(r'profile\(\s*"([^"]+)",\s*((?:-?[\d.]+\s*,\s*){6}-?[\d.]+)')
+PLOT_RE = re.compile(r'profile\(\s*"([^"]+)",\s*((?:-?[\d.]+\s*,\s*){4}-?[\d.]+)')
 OPS = {'Lt': 'lt', 'Le': 'le', 'Gt': 'gt', 'Ge': 'ge'}
 
 ideas_src = open(f'{ROOT}/ideas.rs').read()

@@ -2,421 +2,401 @@
   {
     "axis": 0,
     "pole": 1,
-    "text": "Private firms should generally be free to set their own prices without asking a regulator."
+    "text": "Central banks should be abolished and money left to private issuers."
   },
   {
     "axis": 0,
     "pole": 1,
-    "text": "Competition between private providers tends to serve consumers better than a public monopoly."
+    "text": "Zoning boards should be scrapped so anyone can build housing on their own plot."
   },
   {
     "axis": 0,
     "pole": 1,
-    "text": "Most state-owned enterprises would do better under private ownership."
+    "text": "Minimum-wage laws price the least employable out of work and should be repealed."
   },
   {
     "axis": 0,
     "pole": 1,
-    "text": "Lower taxes on business investment tend to raise wages over time."
+    "text": "Welfare should give way to mutual aid, church charity and remittances."
   },
   {
     "axis": 0,
     "pole": 1,
-    "text": "People should be able to buy and sell ordinary goods and services without a licence."
+    "text": "Roads, courts and policing would work better as subscription services than as tax monopolies."
   },
   {
     "axis": 0,
     "pole": 1,
-    "text": "Services like energy and transport usually improve when private firms can enter the market."
+    "text": "Firms should be free to trade organs, surrogacy and labour on whatever terms the parties accept."
+  },
+  {
+    "axis": 0,
+    "pole": 1,
+    "text": "Insolvent states should be allowed to default and dissolve instead of being bailed out."
+  },
+  {
+    "axis": 0,
+    "pole": 1,
+    "text": "Charter cities and seasteads are the realistic exit from bad government."
   },
   {
     "axis": 0,
     "pole": -1,
-    "text": "Water, power and public transport are better run as public utilities."
+    "text": "Landlords who hold housing empty should lose the property to the tenants who need it."
   },
   {
     "axis": 0,
     "pole": -1,
-    "text": "Government should set a legal floor on wages in low-paid sectors."
+    "text": "Strategic sectors — energy, water, platforms — should be expropriated and run by their workers."
   },
   {
     "axis": 0,
     "pole": -1,
-    "text": "Some industries are too important to be left to private owners."
+    "text": "Prices for housing, medicine and fuel should be capped by law, whatever the shortage."
   },
   {
     "axis": 0,
     "pole": -1,
-    "text": "Public funding should guarantee healthcare access regardless of income."
+    "text": "Inheritance above a modest threshold should return to the commons."
   },
   {
     "axis": 0,
     "pole": -1,
-    "text": "Higher taxes on large fortunes are a reasonable way to pay for public services."
+    "text": "Tech monopolies should be broken up and their infrastructure turned into public utilities."
   },
   {
     "axis": 0,
     "pole": -1,
-    "text": "Rent controls are a fair response when housing becomes unaffordable."
+    "text": "The state should guarantee a job, a home and a clinic to everyone who asks."
+  },
+  {
+    "axis": 0,
+    "pole": -1,
+    "text": "Advertising and consumer credit should be restricted as forms of manipulation."
+  },
+  {
+    "axis": 0,
+    "pole": -1,
+    "text": "Rationing essential goods in an ecological crisis is fairer than letting prices decide."
   },
   {
     "axis": 1,
     "pole": 1,
-    "text": "People should be free to criticise the government without legal consequences."
+    "text": "Juries should be free to acquit against the law and against the judge's instructions."
   },
   {
     "axis": 1,
     "pole": 1,
-    "text": "Peaceful protest should not require a permit from the authorities."
+    "text": "Neighbourhoods should be able to secede from the city and write their own rules."
   },
   {
     "axis": 1,
     "pole": 1,
-    "text": "Adults should be able to take the drugs they choose, with treatment rather than prison for misuse."
+    "text": "Encryption the state cannot break is a condition of a free society."
   },
   {
     "axis": 1,
     "pole": 1,
-    "text": "Consensual personal and sexual choices should lie outside the scope of criminal law."
+    "text": "Mandatory national service is conscription under a friendlier name and should be refused."
   },
   {
     "axis": 1,
     "pole": 1,
-    "text": "Courts should strike down speech restrictions that do not prevent concrete harm."
+    "text": "Border controls should be abolished; the freedom to move is the first freedom."
   },
   {
     "axis": 1,
     "pole": 1,
-    "text": "Police should need a warrant to read private messages and correspondence."
+    "text": "Whistleblowers who expose state crimes should be immune from prosecution."
+  },
+  {
+    "axis": 1,
+    "pole": 1,
+    "text": "Squatting a building that its owner abandoned is a legitimate claim."
+  },
+  {
+    "axis": 1,
+    "pole": 1,
+    "text": "Judges, prosecutors and police chiefs should be removable by petition."
   },
   {
     "axis": 1,
     "pole": -1,
-    "text": "Police should be able to search a home without a warrant when a serious crime is suspected."
+    "text": "In an emergency the executive should rule by decree for as long as the emergency lasts."
   },
   {
     "axis": 1,
     "pole": -1,
-    "text": "In a declared emergency the state may hold suspects without charge for a limited period."
+    "text": "Speech that undermines public trust in elections should be removed by regulators."
   },
   {
     "axis": 1,
     "pole": -1,
-    "text": "Publishing material that deliberately insults a religion should be prosecutable."
+    "text": "Adults should be required to carry a biometric identity linked to their online accounts."
   },
   {
     "axis": 1,
     "pole": -1,
-    "text": "Authorities should be able to require a permit before large public gatherings."
+    "text": "Preventive detention of dangerous persons is worth the loss of trial rights."
   },
   {
     "axis": 1,
     "pole": -1,
-    "text": "During an epidemic or a war, restricting movement and assembly is a reasonable price."
+    "text": "Anonymous accounts should be banned; a person online should be a known person."
   },
   {
     "axis": 1,
     "pole": -1,
-    "text": "Verified identity for social media accounts is a reasonable limit on anonymity."
+    "text": "Protest that blocks infrastructure should be treated as sabotage."
+  },
+  {
+    "axis": 1,
+    "pole": -1,
+    "text": "The state should license journalists and define what counts as news."
+  },
+  {
+    "axis": 1,
+    "pole": -1,
+    "text": "A single party that can plan for decades beats rotating coalitions."
   },
   {
     "axis": 2,
     "pole": 1,
-    "text": "Society benefits when gender roles are treated as a matter of personal choice."
+    "text": "Aging is a disease and should be cured, whatever it costs the social order."
   },
   {
     "axis": 2,
     "pole": 1,
-    "text": "Colonial history still shapes present inequalities and belongs in policy debate."
+    "text": "Editing the genome of a child before birth should be routine rather than exceptional."
   },
   {
     "axis": 2,
     "pole": 1,
-    "text": "Immigration enriches the culture of the countries that receive it."
+    "text": "Minds should be copied, merged and run on other substrates as ordinary engineering."
   },
   {
     "axis": 2,
     "pole": 1,
-    "text": "Public institutions should use the terms that the people concerned prefer for themselves."
+    "text": "Artificial wombs and communal nurseries should replace the family as the unit of reproduction."
   },
   {
     "axis": 2,
     "pole": 1,
-    "text": "Same-sex couples should have the same legal recognition as different-sex couples."
+    "text": "Where an algorithm governs better than an assembly, the algorithm should govern."
   },
   {
     "axis": 2,
     "pole": 1,
-    "text": "Universities should actively correct for the under-representation of disadvantaged groups."
+    "text": "Mood-altering implants are a reasonable way to make people fit for modern work."
+  },
+  {
+    "axis": 2,
+    "pole": 1,
+    "text": "Rewilding is nostalgia; the biosphere should be engineered to whatever serves flourishing."
+  },
+  {
+    "axis": 2,
+    "pole": 1,
+    "text": "Humanity should leave Earth rather than treat this planet as the limit."
   },
   {
     "axis": 2,
     "pole": -1,
-    "text": "Public culture should keep inherited traditions rather than remake them."
+    "text": "Industrial civilisation should be dismantled and replaced by small agrarian communities."
   },
   {
     "axis": 2,
     "pole": -1,
-    "text": "Immigration should be limited where it outpaces the capacity to integrate newcomers."
+    "text": "Editing human genes is a boundary that medicine should refuse to cross."
   },
   {
     "axis": 2,
     "pole": -1,
-    "text": "Biological sex is a legal category that policy should treat as fixed."
+    "text": "Mortality, sex and suffering are what make a life intelligible, not obstacles to remove."
   },
   {
     "axis": 2,
     "pole": -1,
-    "text": "Patriotism and a shared national story belong in civic education."
+    "text": "Chatbots that imitate persons should be banned outright."
   },
   {
     "axis": 2,
     "pole": -1,
-    "text": "Stable two-parent households deserve explicit support in family policy."
+    "text": "Cities have grown past the human scale and should be broken up."
   },
   {
     "axis": 2,
     "pole": -1,
-    "text": "Some cultural practices are incompatible with liberal norms and should not be accommodated."
+    "text": "A society that cannot feed itself without global supply chains is already lost."
+  },
+  {
+    "axis": 2,
+    "pole": -1,
+    "text": "Ceremony, hierarchy and inherited religion are the durable bonds of a polity."
+  },
+  {
+    "axis": 2,
+    "pole": -1,
+    "text": "Medical research should aim at health, not at surpassing the given body."
   },
   {
     "axis": 3,
     "pole": 1,
-    "text": "Extending the healthy human lifespan is a legitimate goal of medical research."
+    "text": "Political truth arrives as myth, cipher and symptom, not as policy memoranda."
   },
   {
     "axis": 3,
     "pole": 1,
-    "text": "People should be free to add implants and prosthetics to their bodies by choice."
+    "text": "A movement that becomes legible to the state has already been defeated."
   },
   {
     "axis": 3,
     "pole": 1,
-    "text": "Cognitive enhancement through drugs or devices is no different in principle from education."
+    "text": "Irony is the honest register for politics under total surveillance."
   },
   {
     "axis": 3,
     "pole": 1,
-    "text": "A mind copied or transferred to another substrate would still be the same person."
+    "text": "Manifestos beat programmes: a movement needs a myth before it needs a budget."
   },
   {
     "axis": 3,
     "pole": 1,
-    "text": "Selecting embryos to reduce the risk of disease is an acceptable use of medicine."
+    "text": "Contradiction in a theory is often the sign that it has touched something real."
   },
   {
     "axis": 3,
     "pole": 1,
-    "text": "Humanity should expect to merge with, or be succeeded by, engineered minds."
+    "text": "Jargon is an initiation rite and should be defended as one."
+  },
+  {
+    "axis": 3,
+    "pole": 1,
+    "text": "Opaque language protects an idea from being flattened by administrators."
+  },
+  {
+    "axis": 3,
+    "pole": 1,
+    "text": "Some political experience is transmitted by ritual rather than by argument."
   },
   {
     "axis": 3,
     "pole": -1,
-    "text": "There are modifications of human beings that should stay off limits, whatever individuals want."
+    "text": "A claim that cannot be operationalised should be dropped, however beautiful."
   },
   {
     "axis": 3,
     "pole": -1,
-    "text": "Widespread genetic engineering of children would create inequalities that policy could not repair."
+    "text": "Plain language is a political duty, not a stylistic preference."
   },
   {
     "axis": 3,
     "pole": -1,
-    "text": "Medicine should aim to restore normal function rather than to exceed it."
+    "text": "Ambiguity is where demagogues and bullshitters hide."
   },
   {
     "axis": 3,
     "pole": -1,
-    "text": "A world without suffering and death would lose what gives human life its shape."
+    "text": "Each concept in a manifesto should have a measurable referent."
   },
   {
     "axis": 3,
     "pole": -1,
-    "text": "Deep dependence on complex technology makes a society fragile."
+    "text": "Forecasts should be published with dates and probabilities so they can fail in public."
   },
   {
     "axis": 3,
     "pole": -1,
-    "text": "Editing the genes of embryos is a line that should stay closed for now."
+    "text": "Write so that a hostile reader can restate your case fairly."
+  },
+  {
+    "axis": 3,
+    "pole": -1,
+    "text": "Boring clarity is worth more than brilliant fog."
+  },
+  {
+    "axis": 3,
+    "pole": -1,
+    "text": "Metaphors belong in poetry, not in statutes."
   },
   {
     "axis": 4,
     "pole": 1,
-    "text": "Governments should be chosen in elections that the opposition has a real chance of winning."
+    "text": "The present order cannot be reformed from within; it has to be broken and rebuilt."
   },
   {
     "axis": 4,
     "pole": 1,
-    "text": "Courts should be able to strike down laws that violate constitutional rights."
+    "text": "A general strike that halts the economy is legitimate political speech."
   },
   {
     "axis": 4,
     "pole": 1,
-    "text": "Local communities should decide the matters that mainly affect them."
+    "text": "Debts owed by households and states should be cancelled by decree."
   },
   {
     "axis": 4,
     "pole": 1,
-    "text": "Losing an election means giving up office."
+    "text": "Dual power — parallel courts, clinics and schools — is how a regime is replaced."
   },
   {
     "axis": 4,
     "pole": 1,
-    "text": "Referendums are a legitimate way to settle major constitutional questions."
+    "text": "A constitutional convention should rewrite the rules from scratch instead of amending them."
   },
   {
     "axis": 4,
     "pole": 1,
-    "text": "A press free of state control is a necessary check on government."
+    "text": "Land and infrastructure built on expropriated ground should be returned, not compensated."
+  },
+  {
+    "axis": 4,
+    "pole": 1,
+    "text": "Institutions that have failed for a generation deserve abolition rather than reform."
+  },
+  {
+    "axis": 4,
+    "pole": 1,
+    "text": "The police should be dissolved and replaced by community protection."
   },
   {
     "axis": 4,
     "pole": -1,
-    "text": "Some decisions are too important to be left to the voters."
+    "text": "Utopian ruptures end in terror; incremental reform is the durable kind of change."
   },
   {
     "axis": 4,
     "pole": -1,
-    "text": "A leader with a clear mandate should be able to override parliament when it blocks reform."
+    "text": "Constitutional continuity is worth more than a single policy victory."
   },
   {
     "axis": 4,
     "pole": -1,
-    "text": "On technical questions, expert administration produces better outcomes than elected assemblies."
+    "text": "Pilot programmes, sunset clauses and evaluation are how real change happens."
   },
   {
     "axis": 4,
     "pole": -1,
-    "text": "Judicial review of legislation mainly obstructs competent government."
+    "text": "Compromise is the substance of politics, not its betrayal."
   },
   {
     "axis": 4,
     "pole": -1,
-    "text": "Competition between parties can weaken the state, and unity of command helps it act."
+    "text": "A generation of patient institutional work beats a year of street energy."
   },
   {
     "axis": 4,
     "pole": -1,
-    "text": "In a crisis a single decisive executive beats negotiation between many veto players."
+    "text": "Revolution is a luxury affordable to those with little to lose."
   },
   {
-    "axis": 5,
-    "pole": 1,
-    "text": "Political theory is most valuable when it breaks with ordinary language."
-  },
-  {
-    "axis": 5,
-    "pole": 1,
-    "text": "Contradictions inside a theory can reveal more than a tidy programme."
-  },
-  {
-    "axis": 5,
-    "pole": 1,
-    "text": "Some political truths cannot be put into plain language."
-  },
-  {
-    "axis": 5,
-    "pole": 1,
-    "text": "A movement that makes itself fully legible to the state loses something important."
-  },
-  {
-    "axis": 5,
-    "pole": 1,
-    "text": "Ambiguity in political concepts is a resource rather than a defect."
-  },
-  {
-    "axis": 5,
-    "pole": 1,
-    "text": "Provocation that unsettles consensus can be politically productive."
-  },
-  {
-    "axis": 5,
+    "axis": 4,
     "pole": -1,
-    "text": "Political arguments should be written so that a general reader can follow them."
+    "text": "Reformers should take power through existing parties and courts rather than around them."
   },
   {
-    "axis": 5,
+    "axis": 4,
     "pole": -1,
-    "text": "A movement's proposals should be specific enough to be tested against outcomes."
-  },
-  {
-    "axis": 5,
-    "pole": -1,
-    "text": "Public figures should avoid claims that evidence cannot support."
-  },
-  {
-    "axis": 5,
-    "pole": -1,
-    "text": "Jargon usually hides the absence of an argument."
-  },
-  {
-    "axis": 5,
-    "pole": -1,
-    "text": "Being boring and clear is a virtue in political writing."
-  },
-  {
-    "axis": 5,
-    "pole": -1,
-    "text": "Proposals that nobody could implement should be labelled as such."
-  },
-  {
-    "axis": 6,
-    "pole": 1,
-    "text": "Entrenched institutions rarely reform themselves from the inside."
-  },
-  {
-    "axis": 6,
-    "pole": 1,
-    "text": "A system that produces persistent injustice should be replaced rather than patched."
-  },
-  {
-    "axis": 6,
-    "pole": 1,
-    "text": "Political change comes from confrontation more often than from negotiation."
-  },
-  {
-    "axis": 6,
-    "pole": 1,
-    "text": "Constitutional rules should not shield a failing order from being overturned."
-  },
-  {
-    "axis": 6,
-    "pole": 1,
-    "text": "Mass mobilisation achieves more than lobbying and litigation."
-  },
-  {
-    "axis": 6,
-    "pole": 1,
-    "text": "When legal channels are closed, resistance outside the law becomes legitimate."
-  },
-  {
-    "axis": 6,
-    "pole": -1,
-    "text": "Change through existing institutions lasts longer than a rupture."
-  },
-  {
-    "axis": 6,
-    "pole": -1,
-    "text": "Incremental policy wins compound faster than revolutionary resets."
-  },
-  {
-    "axis": 6,
-    "pole": -1,
-    "text": "Negotiated compromise is preferable to confrontation when both are available."
-  },
-  {
-    "axis": 6,
-    "pole": -1,
-    "text": "Movements should aim at winnable reforms rather than total transformation."
-  },
-  {
-    "axis": 6,
-    "pole": -1,
-    "text": "Stability keeps its value even when the status quo is unjust."
-  },
-  {
-    "axis": 6,
-    "pole": -1,
-    "text": "Revolutions usually cost more than they deliver."
+    "text": "Sudden breaks with the past usually restore the things they set out to destroy."
   }
 ]

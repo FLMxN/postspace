@@ -33,168 +33,140 @@ const QUESTION_GROUPS: &[QuestionGroup] = &[
         axis: Axis::Market,
         pole: Pole::Positive,
         prompts: &[
-            "Private firms should generally be free to set their own prices without asking a regulator.",
-            "Competition between private providers tends to serve consumers better than a public monopoly.",
-            "Most state-owned enterprises would do better under private ownership.",
-            "Lower taxes on business investment tend to raise wages over time.",
-            "People should be able to buy and sell ordinary goods and services without a licence.",
-            "Services like energy and transport usually improve when private firms can enter the market.",
+            "Central banks should be abolished and money left to private issuers.",
+            "Zoning boards should be scrapped so anyone can build housing on their own plot.",
+            "Minimum-wage laws price the least employable out of work and should be repealed.",
+            "Welfare should give way to mutual aid, church charity and remittances.",
+            "Roads, courts and policing would work better as subscription services than as tax monopolies.",
+            "Firms should be free to trade organs, surrogacy and labour on whatever terms the parties accept.",
+            "Insolvent states should be allowed to default and dissolve instead of being bailed out.",
+            "Charter cities and seasteads are the realistic exit from bad government.",
         ],
     },
     QuestionGroup {
         axis: Axis::Market,
         pole: Pole::Negative,
         prompts: &[
-            "Water, power and public transport are better run as public utilities.",
-            "Government should set a legal floor on wages in low-paid sectors.",
-            "Some industries are too important to be left to private owners.",
-            "Public funding should guarantee healthcare access regardless of income.",
-            "Higher taxes on large fortunes are a reasonable way to pay for public services.",
-            "Rent controls are a fair response when housing becomes unaffordable.",
+            "Landlords who hold housing empty should lose the property to the tenants who need it.",
+            "Strategic sectors — energy, water, platforms — should be expropriated and run by their workers.",
+            "Prices for housing, medicine and fuel should be capped by law, whatever the shortage.",
+            "Inheritance above a modest threshold should return to the commons.",
+            "Tech monopolies should be broken up and their infrastructure turned into public utilities.",
+            "The state should guarantee a job, a home and a clinic to everyone who asks.",
+            "Advertising and consumer credit should be restricted as forms of manipulation.",
+            "Rationing essential goods in an ecological crisis is fairer than letting prices decide.",
         ],
     },
     QuestionGroup {
-        axis: Axis::Liberty,
+        axis: Axis::Autonomy,
         pole: Pole::Positive,
         prompts: &[
-            "People should be free to criticise the government without legal consequences.",
-            "Peaceful protest should not require a permit from the authorities.",
-            "Adults should be able to take the drugs they choose, with treatment rather than prison for misuse.",
-            "Consensual personal and sexual choices should lie outside the scope of criminal law.",
-            "Courts should strike down speech restrictions that do not prevent concrete harm.",
-            "Police should need a warrant to read private messages and correspondence.",
+            "Juries should be free to acquit against the law and against the judge's instructions.",
+            "Neighbourhoods should be able to secede from the city and write their own rules.",
+            "Encryption the state cannot break is a condition of a free society.",
+            "Mandatory national service is conscription under a friendlier name and should be refused.",
+            "Border controls should be abolished; the freedom to move is the first freedom.",
+            "Whistleblowers who expose state crimes should be immune from prosecution.",
+            "Squatting a building that its owner abandoned is a legitimate claim.",
+            "Judges, prosecutors and police chiefs should be removable by petition.",
         ],
     },
     QuestionGroup {
-        axis: Axis::Liberty,
+        axis: Axis::Autonomy,
         pole: Pole::Negative,
         prompts: &[
-            "Police should be able to search a home without a warrant when a serious crime is suspected.",
-            "In a declared emergency the state may hold suspects without charge for a limited period.",
-            "Publishing material that deliberately insults a religion should be prosecutable.",
-            "Authorities should be able to require a permit before large public gatherings.",
-            "During an epidemic or a war, restricting movement and assembly is a reasonable price.",
-            "Verified identity for social media accounts is a reasonable limit on anonymity.",
+            "In an emergency the executive should rule by decree for as long as the emergency lasts.",
+            "Speech that undermines public trust in elections should be removed by regulators.",
+            "Adults should be required to carry a biometric identity linked to their online accounts.",
+            "Preventive detention of dangerous persons is worth the loss of trial rights.",
+            "Anonymous accounts should be banned; a person online should be a known person.",
+            "Protest that blocks infrastructure should be treated as sabotage.",
+            "The state should license journalists and define what counts as news.",
+            "A single party that can plan for decades beats rotating coalitions.",
         ],
     },
     QuestionGroup {
-        axis: Axis::Progressivism,
+        axis: Axis::Progress,
         pole: Pole::Positive,
         prompts: &[
-            "Society benefits when gender roles are treated as a matter of personal choice.",
-            "Colonial history still shapes present inequalities and belongs in policy debate.",
-            "Immigration enriches the culture of the countries that receive it.",
-            "Public institutions should use the terms that the people concerned prefer for themselves.",
-            "Same-sex couples should have the same legal recognition as different-sex couples.",
-            "Universities should actively correct for the under-representation of disadvantaged groups.",
+            "Aging is a disease and should be cured, whatever it costs the social order.",
+            "Editing the genome of a child before birth should be routine rather than exceptional.",
+            "Minds should be copied, merged and run on other substrates as ordinary engineering.",
+            "Artificial wombs and communal nurseries should replace the family as the unit of reproduction.",
+            "Where an algorithm governs better than an assembly, the algorithm should govern.",
+            "Mood-altering implants are a reasonable way to make people fit for modern work.",
+            "Rewilding is nostalgia; the biosphere should be engineered to whatever serves flourishing.",
+            "Humanity should leave Earth rather than treat this planet as the limit.",
         ],
     },
     QuestionGroup {
-        axis: Axis::Progressivism,
+        axis: Axis::Progress,
         pole: Pole::Negative,
         prompts: &[
-            "Public culture should keep inherited traditions rather than remake them.",
-            "Immigration should be limited where it outpaces the capacity to integrate newcomers.",
-            "Biological sex is a legal category that policy should treat as fixed.",
-            "Patriotism and a shared national story belong in civic education.",
-            "Stable two-parent households deserve explicit support in family policy.",
-            "Some cultural practices are incompatible with liberal norms and should not be accommodated.",
-        ],
-    },
-    QuestionGroup {
-        axis: Axis::Transhumanism,
-        pole: Pole::Positive,
-        prompts: &[
-            "Extending the healthy human lifespan is a legitimate goal of medical research.",
-            "People should be free to add implants and prosthetics to their bodies by choice.",
-            "Cognitive enhancement through drugs or devices is no different in principle from education.",
-            "A mind copied or transferred to another substrate would still be the same person.",
-            "Selecting embryos to reduce the risk of disease is an acceptable use of medicine.",
-            "Humanity should expect to merge with, or be succeeded by, engineered minds.",
-        ],
-    },
-    QuestionGroup {
-        axis: Axis::Transhumanism,
-        pole: Pole::Negative,
-        prompts: &[
-            "There are modifications of human beings that should stay off limits, whatever individuals want.",
-            "Widespread genetic engineering of children would create inequalities that policy could not repair.",
-            "Medicine should aim to restore normal function rather than to exceed it.",
-            "A world without suffering and death would lose what gives human life its shape.",
-            "Deep dependence on complex technology makes a society fragile.",
-            "Editing the genes of embryos is a line that should stay closed for now.",
-        ],
-    },
-    QuestionGroup {
-        axis: Axis::Democracy,
-        pole: Pole::Positive,
-        prompts: &[
-            "Governments should be chosen in elections that the opposition has a real chance of winning.",
-            "Courts should be able to strike down laws that violate constitutional rights.",
-            "Local communities should decide the matters that mainly affect them.",
-            "Losing an election means giving up office.",
-            "Referendums are a legitimate way to settle major constitutional questions.",
-            "A press free of state control is a necessary check on government.",
-        ],
-    },
-    QuestionGroup {
-        axis: Axis::Democracy,
-        pole: Pole::Negative,
-        prompts: &[
-            "Some decisions are too important to be left to the voters.",
-            "A leader with a clear mandate should be able to override parliament when it blocks reform.",
-            "On technical questions, expert administration produces better outcomes than elected assemblies.",
-            "Judicial review of legislation mainly obstructs competent government.",
-            "Competition between parties can weaken the state, and unity of command helps it act.",
-            "In a crisis a single decisive executive beats negotiation between many veto players.",
+            "Industrial civilisation should be dismantled and replaced by small agrarian communities.",
+            "Editing human genes is a boundary that medicine should refuse to cross.",
+            "Mortality, sex and suffering are what make a life intelligible, not obstacles to remove.",
+            "Chatbots that imitate persons should be banned outright.",
+            "Cities have grown past the human scale and should be broken up.",
+            "A society that cannot feed itself without global supply chains is already lost.",
+            "Ceremony, hierarchy and inherited religion are the durable bonds of a polity.",
+            "Medical research should aim at health, not at surpassing the given body.",
         ],
     },
     QuestionGroup {
         axis: Axis::Obscurity,
         pole: Pole::Positive,
         prompts: &[
-            "Political theory is most valuable when it breaks with ordinary language.",
-            "Contradictions inside a theory can reveal more than a tidy programme.",
-            "Some political truths cannot be put into plain language.",
-            "A movement that makes itself fully legible to the state loses something important.",
-            "Ambiguity in political concepts is a resource rather than a defect.",
-            "Provocation that unsettles consensus can be politically productive.",
+            "Political truth arrives as myth, cipher and symptom, not as policy memoranda.",
+            "A movement that becomes legible to the state has already been defeated.",
+            "Irony is the honest register for politics under total surveillance.",
+            "Manifestos beat programmes: a movement needs a myth before it needs a budget.",
+            "Contradiction in a theory is often the sign that it has touched something real.",
+            "Jargon is an initiation rite and should be defended as one.",
+            "Opaque language protects an idea from being flattened by administrators.",
+            "Some political experience is transmitted by ritual rather than by argument.",
         ],
     },
     QuestionGroup {
         axis: Axis::Obscurity,
         pole: Pole::Negative,
         prompts: &[
-            "Political arguments should be written so that a general reader can follow them.",
-            "A movement's proposals should be specific enough to be tested against outcomes.",
-            "Public figures should avoid claims that evidence cannot support.",
-            "Jargon usually hides the absence of an argument.",
-            "Being boring and clear is a virtue in political writing.",
-            "Proposals that nobody could implement should be labelled as such.",
+            "A claim that cannot be operationalised should be dropped, however beautiful.",
+            "Plain language is a political duty, not a stylistic preference.",
+            "Ambiguity is where demagogues and bullshitters hide.",
+            "Each concept in a manifesto should have a measurable referent.",
+            "Forecasts should be published with dates and probabilities so they can fail in public.",
+            "Write so that a hostile reader can restate your case fairly.",
+            "Boring clarity is worth more than brilliant fog.",
+            "Metaphors belong in poetry, not in statutes.",
         ],
     },
     QuestionGroup {
         axis: Axis::Revolutionism,
         pole: Pole::Positive,
         prompts: &[
-            "Entrenched institutions rarely reform themselves from the inside.",
-            "A system that produces persistent injustice should be replaced rather than patched.",
-            "Political change comes from confrontation more often than from negotiation.",
-            "Constitutional rules should not shield a failing order from being overturned.",
-            "Mass mobilisation achieves more than lobbying and litigation.",
-            "When legal channels are closed, resistance outside the law becomes legitimate.",
+            "The present order cannot be reformed from within; it has to be broken and rebuilt.",
+            "A general strike that halts the economy is legitimate political speech.",
+            "Debts owed by households and states should be cancelled by decree.",
+            "Dual power — parallel courts, clinics and schools — is how a regime is replaced.",
+            "A constitutional convention should rewrite the rules from scratch instead of amending them.",
+            "Land and infrastructure built on expropriated ground should be returned, not compensated.",
+            "Institutions that have failed for a generation deserve abolition rather than reform.",
+            "The police should be dissolved and replaced by community protection.",
         ],
     },
     QuestionGroup {
         axis: Axis::Revolutionism,
         pole: Pole::Negative,
         prompts: &[
-            "Change through existing institutions lasts longer than a rupture.",
-            "Incremental policy wins compound faster than revolutionary resets.",
-            "Negotiated compromise is preferable to confrontation when both are available.",
-            "Movements should aim at winnable reforms rather than total transformation.",
-            "Stability keeps its value even when the status quo is unjust.",
-            "Revolutions usually cost more than they deliver.",
+            "Utopian ruptures end in terror; incremental reform is the durable kind of change.",
+            "Constitutional continuity is worth more than a single policy victory.",
+            "Pilot programmes, sunset clauses and evaluation are how real change happens.",
+            "Compromise is the substance of politics, not its betrayal.",
+            "A generation of patient institutional work beats a year of street energy.",
+            "Revolution is a luxury affordable to those with little to lose.",
+            "Reformers should take power through existing parties and courts rather than around them.",
+            "Sudden breaks with the past usually restore the things they set out to destroy.",
         ],
     },
 ];
@@ -217,9 +189,9 @@ mod tests {
     use super::{all_questions, Pole};
     use crate::axis::Axis;
 
-    /// Wording the audit flagged: absolute quantifiers push a statement from
-    /// "a position one can hold" to "a position nobody sane can reject", which
-    /// flattens the response distribution instead of measuring it.
+    /// Wording that turns a position into a thought-terminating slogan: an
+    /// absolute quantifier flattens the response distribution instead of
+    /// measuring it.
     const FORBIDDEN: [&str; 10] = [
         " all ",
         " every ",
@@ -239,16 +211,16 @@ mod tests {
     #[test]
     fn bank_is_balanced() {
         let questions = all_questions();
-        assert_eq!(questions.len(), 84);
+        assert_eq!(questions.len(), 80);
         for axis in Axis::ALL {
             let on_axis = questions.iter().filter(|q| q.axis == axis).count();
-            assert_eq!(on_axis, 12, "{} has {} items", axis.name(), on_axis);
+            assert_eq!(on_axis, 16, "{} has {} items", axis.name(), on_axis);
             for pole in [Pole::Positive, Pole::Negative] {
                 let count = questions
                     .iter()
                     .filter(|q| q.axis == axis && q.pole == pole)
                     .count();
-                assert_eq!(count, 6, "{} {:?} has {} items", axis.name(), pole, count);
+                assert_eq!(count, 8, "{} {:?} has {} items", axis.name(), pole, count);
             }
         }
     }
@@ -277,7 +249,10 @@ mod tests {
                 question.text
             );
         }
-        assert_eq!(QUESTIONS_JSON.matches("\"text\"").count(), 84);
-        assert_eq!(QUESTIONS_RU_JSON.lines().filter(|l| l.starts_with("  \"")).count(), 84);
+        assert_eq!(QUESTIONS_JSON.matches("\"text\"").count(), 80);
+        assert_eq!(
+            QUESTIONS_RU_JSON.lines().filter(|l| l.starts_with("  \"")).count(),
+            80
+        );
     }
 }

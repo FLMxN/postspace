@@ -15,10 +15,8 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 AXES = [
     "Market",
-    "Liberty",
-    "Progressivism",
-    "Transhumanism",
-    "Democracy",
+    "Autonomy",
+    "Progress",
     "Obscurity",
     "Revolutionism",
 ]
@@ -50,8 +48,8 @@ def main() -> None:
         if line.strip()
     ]
 
-    assert len(items) == 84, f"expected 84 prompts in assessment.rs, parsed {len(items)}"
-    assert len(ru_lines) == 84, f"expected 84 Russian lines, got {len(ru_lines)}"
+    assert len(items) == 80, f"expected 80 prompts in assessment.rs, parsed {len(items)}"
+    assert len(ru_lines) == 80, f"expected 80 Russian lines, got {len(ru_lines)}"
     for item, ru in zip(items, ru_lines):
         assert '"' not in item["text"], item["text"]
 

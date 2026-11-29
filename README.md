@@ -1,6 +1,6 @@
 # Postspace
 
-Postspace is a browser-only political profile quiz with 84 questions, seven axes, ideological matches, and nearby public figures. Answers and calculations stay in the browser; the site does not need a server or API.
+Postspace is a browser-only political profile quiz with 80 questions, five axes, ideological matches, and nearby public figures. Answers and calculations stay in the browser; the site does not need a server or API.
 
 ## Run locally
 
@@ -25,7 +25,7 @@ Relative asset paths support both a custom domain and the usual `https://<user>.
 
 ## How the quiz scores
 
-Each of the 84 items belongs to exactly one axis (12 per axis) and is worded so
+Each of the 80 items belongs to exactly one axis (16 per axis) and is worded so
 that either pole can be endorsed. Answers are a five-point scale:
 
 | key | meaning | weight |
@@ -41,14 +41,15 @@ that either pole can be endorsed. Answers are a five-point scale:
 mean weight of the answers on its axis, so skipping shrinks the sample instead of
 biasing it; axes with fewer than four answers are flagged as low confidence.
 
-The seven axes are market ↔ planned, liberty ↔ authority, progress ↔ tradition,
-enhancement ↔ naturalism, democracy ↔ autocracy, plain speech ↔ opacity and
-reform ↔ revolution. Axis values run from −1 to +1, so a profile is a point in a
-7-dimensional cube.
+The five axes are market ↔ planned, autonomy ↔ authority, progress and
+enhancement ↔ tradition and nature, plain speech ↔ opacity and reform ↔
+revolution. Axis values run from −1 to +1, so a profile is a point in a
+5-dimensional cube.
 
 Ideological labels come from a table in `src/ideas.rs`: an idea matches when the
 vector clears every threshold of its box. Matches are ranked by how far inside
-the box the vector sits, one label per family, five labels at most. Figure
+the box the vector sits, minus a small penalty on the box volume so a tight
+label beats a roomy one; one label per family, five labels at most. Figure
 similarity is the normalised distance between your point and the hand-assigned
 vector of each of the 65 reference figures in `src/vectors.rs`.
 
@@ -57,9 +58,10 @@ vector of each of the 65 reference figures in `src/vectors.rs`.
 The separate Rust CLI can still be run with `cargo run`. It is not needed to build or host the website.
 
 ```sh
-cargo run -- --vector -0.95 -0.85 0.65 0.15 -0.9 0.2 1   # score a vector directly
+cargo run -- --vector -0.95 0.85 0.65 0.15 -0.9   # score a vector directly
 cargo test --release                                      # bank, ideas, figures, card
 python3 scripts/gen_questions.py                          # questions.json from assessment.rs
 python3 scripts/convert_ideas.py                          # rust-data.js from ideas.rs + vectors.rs
 python3 scripts/gen_figures.py                            # vectors.rs from the authored table
+python3 scripts/regrid_ideas.py --from <rev> --out src/ideas.rs  # re-fit label boxes after an axis change
 ```
