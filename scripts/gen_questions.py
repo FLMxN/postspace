@@ -14,7 +14,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 AXES = [
-    "Market",
+    "Economy",
     "Autonomy",
     "Progress",
     "Cosmism",

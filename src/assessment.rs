@@ -30,7 +30,7 @@ struct QuestionGroup {
 
 const QUESTION_GROUPS: &[QuestionGroup] = &[
     QuestionGroup {
-        axis: Axis::Market,
+        axis: Axis::Economy,
         pole: Pole::Positive,
         prompts: &[
             "Central banks should be abolished and money left to private issuers.",
@@ -44,7 +44,7 @@ const QUESTION_GROUPS: &[QuestionGroup] = &[
         ],
     },
     QuestionGroup {
-        axis: Axis::Market,
+        axis: Axis::Economy,
         pole: Pole::Negative,
         prompts: &[
             "Landlords who hold housing empty should lose the property to the tenants who need it.",

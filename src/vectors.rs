@@ -31,7 +31,7 @@ const fn profile(
     power: f64,
 ) -> Figure {
     let mut vector = [0.0; Axis::ALL.len()];
-    vector[Axis::Market.index()] = market;
+    vector[Axis::Economy.index()] = market;
     vector[Axis::Autonomy.index()] = autonomy;
     vector[Axis::Progress.index()] = progress;
     vector[Axis::Cosmism.index()] = cosmism;

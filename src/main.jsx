@@ -15,7 +15,7 @@ const getStoredLang = () => {
 }
 
 const axisData = [
-  { en: ['Plan-market', 'Planning', 'Market'], ru: ['План-рынок', 'План', 'Рынок'], color: '#f0a166', icons: [Landmark, Store] },
+  { en: ['Economy', 'Planning', 'Market'], ru: ['Экономика', 'План', 'Рынок'], color: '#f0a166', icons: [Landmark, Store] },
   { en: ['Autonomy', 'Regime', 'Liberty'], ru: ['Автономия', 'Режим', 'Свобода'], color: '#80a9ee', icons: [Crown, Bird] },
   { en: ['Progress', 'Tradition', 'Enhancement'], ru: ['Прогресс', 'Традиция', 'Улучшение'], color: '#bc91e9', icons: [Hourglass, Dna] },
   { en: ['Cosmism', 'Minimalism', 'Maximalism'], ru: ['Космизм', 'Минимализм', 'Максимализм'], color: '#a2a25d', icons: [House, Telescope] },

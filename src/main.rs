@@ -330,7 +330,7 @@ mod tests {
     fn answers_score_toward_the_question_pole() {
         let question = Question {
             text: "",
-            axis: Axis::Market,
+            axis: Axis::Economy,
             pole: Pole::Negative,
         };
 

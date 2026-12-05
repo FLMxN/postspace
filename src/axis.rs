@@ -1,6 +1,6 @@
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Axis {
-    Market,
+    Economy,
     Autonomy,
     Progress,
     Cosmism,
@@ -9,7 +9,7 @@ pub enum Axis {
 
 impl Axis {
     pub const ALL: [Self; 5] = [
-        Self::Market,
+        Self::Economy,
         Self::Autonomy,
         Self::Progress,
         Self::Cosmism,
@@ -18,7 +18,7 @@ impl Axis {
 
     pub const fn index(self) -> usize {
         match self {
-            Self::Market => 0,
+            Self::Economy => 0,
             Self::Autonomy => 1,
             Self::Progress => 2,
             Self::Cosmism => 3,
@@ -28,7 +28,7 @@ impl Axis {
 
     pub const fn name(self) -> &'static str {
         match self {
-            Self::Market => "Market",
+            Self::Economy => "Economy",
             Self::Autonomy => "Autonomy",
             Self::Progress => "Progress",
             Self::Cosmism => "Cosmism",
@@ -38,7 +38,7 @@ impl Axis {
 
     pub const fn positive_pole(self) -> &'static str {
         match self {
-            Self::Market => "market",
+            Self::Economy => "market",
             Self::Autonomy => "autonomy",
             Self::Progress => "progress and enhancement",
             Self::Cosmism => "maximalism",
@@ -48,7 +48,7 @@ impl Axis {
 
     pub const fn negative_pole(self) -> &'static str {
         match self {
-            Self::Market => "planning",
+            Self::Economy => "planning",
             Self::Autonomy => "regime",
             Self::Progress => "tradition and nature",
             Self::Cosmism => "minimalism",
