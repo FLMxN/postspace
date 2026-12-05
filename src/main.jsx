@@ -16,11 +16,11 @@ const getStoredLang = () => {
 }
 
 const axisData = [
-  { en: ['Economy', 'Planning', 'Market'], ru: ['Экономика', 'План', 'Рынок'], color: '#f0a166', icons: [Landmark, Store] },
-  { en: ['Autonomy', 'Regime', 'Liberty'], ru: ['Автономия', 'Режим', 'Свобода'], color: '#80a9ee', icons: [Crown, Bird] },
-  { en: ['Progress', 'Tradition', 'Enhancement'], ru: ['Прогресс', 'Традиция', 'Улучшение'], color: '#bc91e9', icons: [Hourglass, Dna] },
-  { en: ['Cosmism', 'Minimalism', 'Maximalism'], ru: ['Космизм', 'Минимализм', 'Максимализм'], color: '#a2a25d', icons: [House, Telescope] },
-  { en: ['Exopolitics', 'Universalism', 'Particularism'], ru: ['Экзополитизм', 'Универсализм', 'Партикуляризм'], color: '#df8b6c', icons: [Handshake, Swords] },
+  { en: ['Economy', 'Planning', 'Market'], ru: ['Экономика', 'План', 'Рынок'], color: '#f0a166', icons: [Landmark, Store], keys: ["landmark", "store"] },
+  { en: ['Autonomy', 'Regime', 'Liberty'], ru: ['Автономия', 'Режим', 'Свобода'], color: '#80a9ee', icons: [Crown, Bird], keys: ["crown", "bird"] },
+  { en: ['Progress', 'Tradition', 'Enhancement'], ru: ['Прогресс', 'Традиция', 'Улучшение'], color: '#bc91e9', icons: [Hourglass, Dna], keys: ["hourglass", "dna"] },
+  { en: ['Cosmism', 'Minimalism', 'Maximalism'], ru: ['Космизм', 'Минимализм', 'Максимализм'], color: '#a2a25d', icons: [House, Telescope], keys: ["house", "telescope"] },
+  { en: ['Exopolitics', 'Universalism', 'Particularism'], ru: ['Экзополитизм', 'Универсализм', 'Партикуляризм'], color: '#df8b6c', icons: [Handshake, Swords], keys: ["handshake", "swords"] },
 ]
 const ui = {
   ru: {
@@ -111,7 +111,7 @@ function App() {
   const [lang,setLang]=useState(getStoredLang)
   const [screen,setScreen]=useState('home'),[answers,setAnswers]=useState({}),[index,setIndex]=useState(0)
   const [vector,setVector]=useState(null),[custom,setCustom]=useState(false),[copied,setCopied]=useState(false)
-  const t=ui[lang], axes=axisData.map(a=>({name:a[lang][0],left:a[lang][1],right:a[lang][2],en:a.en[0],icons:a.icons}))
+  const t=ui[lang], axes=axisData.map(a=>({name:a[lang][0],left:a[lang][1],right:a[lang][2],en:a.en[0],icons:a.icons,keys:a.keys}))
   document.documentElement.lang=lang
   document.title=lang==='ru'?'Postspace — карта взглядов':'Postspace — map your views'
   const questions=lang==='ru'?questionsRu:questionsEn
@@ -141,7 +141,7 @@ function App() {
         token: '№ '+cardIndex,
         stamp: cardStamp,
         headings: {axes:'01 / '+t.axes, ideas:'02 / '+t.intersections, figures:'03 / '+t.neighbors},
-        axes: axes.map((a,i)=>({name:a.name, left:a.left, right:a.right, value:result[i]})),
+        axes: axes.map((a,i)=>({name:a.name, left:a.left, right:a.right, icons:a.keys, value:result[i]})),
         ideas: ideas.slice(0,6).map(idea=>lang==='ru'?idea.ru:idea.name),
         ideasNote: matches.length?t.disclaimer:t.nearbyNote,
         figures: nearest.map(f=>({name:f[lang], similarity:f.similarity})),

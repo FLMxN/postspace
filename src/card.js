@@ -1,4 +1,5 @@
 // Result card: draws the three result containers on a canvas and downloads a PNG.
+import { iconNodes } from './icons.js'
 const W = 1080
 const PAD = 56
 const SCALE = 2
@@ -18,6 +19,7 @@ const MONO = "'Geist Mono', monospace"
 const FONT = "'Geist', sans-serif"
 const RADIUS = 22
 const PILL_RADIUS = 17
+const SITE = 'flmxn.github.io/postspace'
 
 const font = (size, weight = 400) => `${weight} ${size}px ${FONT}`
 const monoFont = (size, weight = 500) => `${weight} ${size}px ${MONO}`
@@ -100,9 +102,11 @@ export function drawResultCard(data) {
   ctx.fillText(data.kicker, PAD, y)
   ctx.textAlign = 'right'
   ctx.fillText(data.stamp, W - PAD, y)
+  ctx.font = monoFont(16, 400)
+  ctx.fillText(SITE, W - PAD, y + 24)
   ctx.letterSpacing = '0px' 
   ctx.textAlign = 'left' 
-  y += 32
+  y += 76
   ctx.font = font(50, 600)
   ctx.letterSpacing = '-4.2px'
   ctx.fillStyle = INK
@@ -165,11 +169,22 @@ export function drawResultCard(data) {
     ctx.lineWidth = 2
     ctx.strokeStyle = PANEL
     ctx.stroke()
+    const iconSize = 20
+    const iconGap = 7
+    const poleY = trackY + 16
+    const iconY = poleY + 10 - iconSize / 2
+    const [leftIcon, rightIcon] = axis.icons || []
+    const lShift = leftIcon ? iconSize + iconGap : 0
+    const rShift = rightIcon ? iconSize + iconGap : 0
     ctx.font = font(18)
     ctx.fillStyle = PANEL_MUTED
-    ctx.fillText(clipText(ctx, axis.left, contentW / 2 - 14), contentX, trackY + 16)
+    ctx.fillText(clipText(ctx, axis.left, contentW / 2 - 14 - lShift), contentX + lShift, poleY)
+    if (leftIcon) drawIcon(ctx, leftIcon, contentX, iconY, iconSize, '#e3c8fb')
+    const rightText = clipText(ctx, axis.right, contentW / 2 - 14 - rShift)
+    const rightW = ctx.measureText(rightText).width
     ctx.textAlign = 'right'
-    ctx.fillText(clipText(ctx, axis.right, contentW / 2 - 14), contentX + contentW, trackY + 16)
+    ctx.fillText(rightText, contentX + contentW, poleY)
+    if (rightIcon) drawIcon(ctx, rightIcon, contentX + contentW - rightW - iconGap - iconSize, iconY, iconSize, '#ffb1a8')
     ctx.textAlign = 'left'
     ry += rowH
   }
@@ -296,4 +311,38 @@ export async function downloadResultCard(data) {
   link.remove()
   setTimeout(() => URL.revokeObjectURL(url), 5000)
   return canvas
+}
+
+export function drawIcon(ctx, key, x, y, size, color) {
+  const nodes = iconNodes[key]
+  if (!nodes) return
+  const k = size / 24
+  ctx.save()
+  ctx.translate(x, y)
+  ctx.scale(k, k)
+  ctx.strokeStyle = color
+  ctx.lineWidth = 2
+  ctx.lineCap = 'round'
+  ctx.lineJoin = 'round'
+  ctx.beginPath()
+  for (const [tag, a] of nodes) {
+    if (tag === 'line') {
+      ctx.moveTo(+a.x1, +a.y1)
+      ctx.lineTo(+a.x2, +a.y2)
+    } else if (tag === 'circle') {
+      ctx.moveTo(+a.cx + +a.r, +a.cy)
+      ctx.arc(+a.cx, +a.cy, +a.r, 0, Math.PI * 2)
+    } else if (tag === 'ellipse') {
+      ctx.ellipse(+a.cx, +a.cy, +a.rx, +a.ry, 0, 0, Math.PI * 2)
+    } else if (tag === 'polyline' || tag === 'polygon') {
+      const pts = a.points.trim().split(/[\s,]+/).map(Number)
+      ctx.moveTo(pts[0], pts[1])
+      for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1])
+      if (tag === 'polygon') ctx.closePath()
+    } else if (tag === 'path') {
+      ctx.stroke(new Path2D(a.d))
+    }
+  }
+  ctx.stroke()
+  ctx.restore()
 }
