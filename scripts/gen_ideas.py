@@ -37,6 +37,8 @@ I = [
  ('venture accelerationist', 'венчурный акселерационист', 'Tech elite', ['Peter Thiel']),
  ('techno-optimist (e/acc)', 'технооптимист (e/acc)', 'Tech elite', ['Sam Altman']),
  ('crypto-libertarian', 'криптолибертарианец', 'Tech elite', ['Vitalik Buterin', 'Balaji Srinivasan']),
+ ('defense-tech nationalist', 'оборонный технонационалист', 'Tech elite', ['Palmer Luckey']),
+('technological republican', 'технологический республиканец', 'Tech elite', ['Alex Karp']),
  ('singularitarian', 'сингулярианец', 'Rationalists / governance', ['Eliezer Yudkowsky']),
  ('technocratic globalist', 'технократ-глобалист', 'Rationalists / governance', ['Ursula von der Leyen', 'Yuval Noah Harari']),
  ('critical theorist', 'критический теоретик', 'Western left', ['Slavoj Žižek', 'Michel Foucault']),
@@ -44,6 +46,7 @@ I = [
  ('climate activist', 'климатический активист', 'Western left', ['Greta Thunberg']),
  ('party-state modernizer', 'партийный государственник-модернизатор', 'Non-Western powers', ['Xi Jinping']),
  ('Hindu-nationalist modernizer', 'хиндутва-модернизатор', 'Non-Western powers', ['Narendra Modi']),
+('soviet-nostalgic autocrat', 'советско-ностальгический автократ', 'Non-Western powers', ['Alexander Lukashenko']),
  ('Marxist-Leninist (vanguardist)', 'марксист-ленинец (авангардист)', '20th-century canon', ['Vladimir Lenin']),
  ('Maoist', 'маоист', '20th-century canon', ['Mao Zedong']),
  ('anarcho-communist', 'анархо-коммунист', '20th-century canon', ['Nestor Makhno']),
@@ -52,6 +55,12 @@ I = [
  ('state conservative émigré', 'государственник-эмигрант', '20th-century canon', ['Ivan Ilyin']),
  ('anti-totalitarian conservative', 'антитоталитарный консерватор', '20th-century canon', ['Aleksandr Solzhenitsyn']),
  ('authoritarian realist', 'авторитарный реалист', '20th-century canon', ['Carl Schmitt']),
+('fascist corporatist', 'фашист-корпоративист', '20th-century canon', ['Benito Mussolini']),
+ ('national socialist', 'национал-социалист', '20th-century canon', ['Adolf Hitler']),
+ ('guerrilla revolutionary', 'партизанский революционер', '20th-century canon', ['Che Guevara']),
+('wartime national liberal', 'военный национальный либерал', 'Contemporary world', ['Volodymyr Zelenskyy']),
+ ('anarcho-capitalist', 'анархо-капиталист', 'Contemporary world', ['Javier Milei']),
+ ('religious universalist', 'религиозный универсалист', 'Contemporary world', ['Pope Francis']),
 ]
 
 PROFILE = re.compile(r'profile\(\s*"([^"]+)",\s*"([^"]+)",\s*(.*?)\)', re.S)
