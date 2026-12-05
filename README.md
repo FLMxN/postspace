@@ -41,17 +41,19 @@ that either pole can be endorsed. Answers are a five-point scale:
 mean weight of the answers on its axis, so skipping shrinks the sample instead of
 biasing it; axes with fewer than four answers are flagged as low confidence.
 
-The five axes are market ↔ planned, autonomy ↔ authority, progress and
-enhancement ↔ tradition and nature, plain speech ↔ opacity and reform ↔
-revolution. Axis values run from −1 to +1, so a profile is a point in a
+The five axes are market ↔ planning, autonomy ↔ regime, progress and
+enhancement ↔ tradition and nature, minimalism ↔ maximalism, universalism ↔
+particularism. Axis values run from −1 to +1, so a profile is a point in a
 5-dimensional cube.
 
 Ideological labels come from a table in `src/ideas.rs`: an idea matches when the
 vector clears every threshold of its box. Matches are ranked by how far inside
 the box the vector sits, minus a small penalty on the box volume so a tight
-label beats a roomy one; one label per family, five labels at most. Figure
-similarity is the normalised distance between your point and the hand-assigned
-vector of each of the 65 reference figures in `src/vectors.rs`.
+label beats a roomy one; one label per family, five labels at most. When no box
+contains the profile - the usual case for a half-hearted quiz result - the CLI
+and the web app fall back to the three nearest boxes and mark them as such.
+Figure similarity is the normalised distance between your point and the hand-assigned
+vector of each of the 60 reference figures in `src/vectors.rs`.
 
 ## Rust CLI
 
@@ -63,5 +65,5 @@ cargo test --release                                      # bank, ideas, figures
 python3 scripts/gen_questions.py                          # questions.json from assessment.rs
 python3 scripts/convert_ideas.py                          # rust-data.js from ideas.rs + vectors.rs
 python3 scripts/gen_figures.py                            # vectors.rs from the authored table
-python3 scripts/regrid_ideas.py --from <rev> --out src/ideas.rs  # re-fit label boxes after an axis change
+python3 scripts/gen_ideas.py                             # label boxes from the figure roster
 ```

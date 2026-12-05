@@ -4,17 +4,17 @@
 //! hold, each one a comparison against an axis value (or its absolute
 //! value, for axes where the direction does not matter).
 //!
-//! The five axes say nothing about which religion a person belongs to, so the
-//! table carries a single `religious traditionalist` label instead of
-//! mutually exclusive Catholic/Muslim/pagan ones that one traditionalist
-//! vector cannot tell apart. The same flattening holds for every other
-//! distinction the axes lose, and it gets worse as axes are merged.
+//! Each label names one or more reference figures, and its box is the
+//! bounding box of those figures plus a small pad. That keeps labels anchored
+//! to the roster rather than to thresholds fitted for an older seven-axis
+//! table, and it guarantees that every reference figure matches at least its
+//! own label. `scripts/gen_ideas.py` regenerates the table; edit the roster
+//! and the membership list there, not the thresholds here.
 //!
-//! Thresholds are regridded, not hand-placed: the boxes were fitted around
-//! clusters of reference figures in the old seven-axis space, and merging
-//! axes moves those figures, so `scripts/regrid_ideas.py` rebuilds each box as
-//! the bounding box of the figures the idea used to cover. Re-run it after
-//! changing the axis set or the figure roster, then re-check `cargo test`.
+//! Labels are grouped into families, and `rank` returns at most one label per
+//! family: the taxonomy is coarse enough that two labels from one family add
+//! no information. `closest` returns the nearest boxes instead, so a profile
+//! that clears nothing still gets three labels to think about.
 //!
 //! `scripts/convert_ideas.py` mirrors the table into `src/rust-data.js`
 //! so the web build and the CLI cannot drift apart.
@@ -27,6 +27,7 @@ const EPSILON: f64 = 1e-9;
 pub enum Cmp {
     Lt,
     Le,
+    #[allow(dead_code)]
     Gt,
     Ge,
 }
@@ -35,106 +36,61 @@ pub type Cond = (usize, bool, Cmp, f64);
 
 pub struct Idea {
     pub name: &'static str,
+    #[allow(dead_code)] // web label
+    pub name_ru: &'static str,
     pub family: &'static str,
     pub conds: &'static [Cond],
 }
 
 pub const IDEAS: &[Idea] = &[
-    Idea { name: "neoreactionary (NRx)", family: "Neoreaction / Dark Enlightenment", conds: &[(0, false, Cmp::Ge, 0.20), (0, false, Cmp::Lt, 1.00), (1, false, Cmp::Ge, -0.95), (1, false, Cmp::Lt, -0.28), (2, false, Cmp::Ge, -0.50), (2, false, Cmp::Lt, -0.20), (3, false, Cmp::Ge, 0.15), (3, false, Cmp::Lt, 0.75), (4, false, Cmp::Ge, 0.05), (4, false, Cmp::Lt, 0.85)] },
-    Idea { name: "Moldbuggian neocameralist", family: "Neoreaction / Dark Enlightenment", conds: &[(0, false, Cmp::Gt, 0.40), (1, false, Cmp::Lt, -0.80), (2, false, Cmp::Lt, -0.80)] },
-    Idea { name: "Landian accelerationist", family: "Neoreaction / Dark Enlightenment", conds: &[(0, false, Cmp::Gt, 0.65), (1, false, Cmp::Lt, -0.62), (2, false, Cmp::Gt, 0.07), (2, false, Cmp::Lt, 0.17), (3, false, Cmp::Gt, 0.30)] },
-    Idea { name: "Dark Enlightenment techno-monarchist", family: "Neoreaction / Dark Enlightenment", conds: &[(0, false, Cmp::Gt, 0.55), (1, false, Cmp::Lt, -0.85), (2, false, Cmp::Ge, 0.75)] },
-    Idea { name: "Bronze Age mindset (BAPist)", family: "Neoreaction / Dark Enlightenment", conds: &[(0, true, Cmp::Lt, 0.20), (1, false, Cmp::Ge, -0.98), (1, false, Cmp::Lt, -0.88), (2, false, Cmp::Ge, -0.60), (2, false, Cmp::Lt, -0.50), (3, false, Cmp::Ge, 0.75), (3, false, Cmp::Lt, 0.85), (4, false, Cmp::Ge, 0.35), (4, false, Cmp::Lt, 0.45)] },
-    Idea { name: "Hoppean", family: "Neoreaction / Dark Enlightenment", conds: &[(0, false, Cmp::Ge, 0.90), (0, false, Cmp::Lt, 1.00), (1, false, Cmp::Ge, -0.80), (1, false, Cmp::Lt, -0.70), (2, false, Cmp::Ge, -0.43), (2, false, Cmp::Lt, -0.33), (3, false, Cmp::Ge, 0.15), (3, false, Cmp::Lt, 0.25), (4, false, Cmp::Ge, 0.25), (4, false, Cmp::Lt, 0.35)] },
-    Idea { name: "reactionary conservative", family: "Neoreaction / Dark Enlightenment", conds: &[(0, false, Cmp::Ge, -0.90), (0, false, Cmp::Lt, 0.30), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.67), (2, false, Cmp::Ge, -0.93), (2, false, Cmp::Lt, -0.28), (3, false, Cmp::Ge, -0.65), (3, false, Cmp::Lt, 1.00), (4, false, Cmp::Ge, -0.25), (4, false, Cmp::Lt, 0.95)] },
-    Idea { name: "anarcho-capitalist", family: "Libertarian / crypto / exit", conds: &[(0, false, Cmp::Ge, 0.80), (0, false, Cmp::Lt, 1.00), (1, false, Cmp::Ge, 0.48), (1, false, Cmp::Lt, 0.75), (2, false, Cmp::Ge, -0.08), (2, false, Cmp::Lt, 0.35), (3, false, Cmp::Ge, -0.65), (3, false, Cmp::Lt, -0.15), (4, false, Cmp::Ge, -0.45), (4, false, Cmp::Lt, 0.65)] },
-    Idea { name: "voluntaryist", family: "Libertarian / crypto / exit", conds: &[(0, false, Cmp::Ge, 0.80), (0, false, Cmp::Lt, 1.00), (1, false, Cmp::Ge, 0.48), (1, false, Cmp::Lt, 0.75), (2, false, Cmp::Ge, -0.08), (2, false, Cmp::Lt, 0.35), (3, false, Cmp::Ge, -0.65), (3, false, Cmp::Lt, -0.15), (4, false, Cmp::Ge, -0.45), (4, false, Cmp::Lt, 0.65)] },
-    Idea { name: "crypto-anarchist", family: "Libertarian / crypto / exit", conds: &[(0, false, Cmp::Ge, 0.75), (0, false, Cmp::Lt, 0.95), (1, false, Cmp::Ge, 0.05), (1, false, Cmp::Lt, 0.82), (2, false, Cmp::Ge, 0.15), (2, false, Cmp::Lt, 0.55), (3, false, Cmp::Ge, -0.45), (3, false, Cmp::Lt, -0.15), (4, false, Cmp::Ge, -0.15), (4, false, Cmp::Lt, 0.35)] },
-    Idea { name: "cyber-libertarian", family: "Libertarian / crypto / exit", conds: &[(0, false, Cmp::Ge, 0.75), (0, false, Cmp::Lt, 0.95), (1, false, Cmp::Ge, 0.05), (1, false, Cmp::Lt, 0.82), (2, false, Cmp::Ge, 0.15), (2, false, Cmp::Lt, 0.55), (3, false, Cmp::Ge, -0.35), (3, false, Cmp::Lt, -0.15), (4, false, Cmp::Ge, -0.15), (4, false, Cmp::Lt, 0.35)] },
-    Idea { name: "seasteader / exit advocate", family: "Libertarian / crypto / exit", conds: &[(0, false, Cmp::Ge, 0.75), (0, false, Cmp::Lt, 0.90), (1, false, Cmp::Ge, 0.65), (1, false, Cmp::Lt, 0.82), (2, false, Cmp::Ge, 0.25), (2, false, Cmp::Lt, 0.55), (3, false, Cmp::Ge, -0.45), (3, false, Cmp::Lt, -0.25), (4, false, Cmp::Ge, 0.15), (4, false, Cmp::Lt, 0.35)] },
-    Idea { name: "paleolibertarian", family: "Libertarian / crypto / exit", conds: &[(0, false, Cmp::Ge, 0.75), (1, false, Cmp::Gt, 0.15), (2, false, Cmp::Lt, -0.65)] },
-    Idea { name: "mutualist", family: "Libertarian / crypto / exit", conds: &[(0, false, Cmp::Ge, -0.90), (0, false, Cmp::Lt, -0.30), (1, false, Cmp::Ge, 0.67), (1, false, Cmp::Lt, 0.95), (2, false, Cmp::Ge, -0.15), (2, false, Cmp::Lt, 0.62), (3, false, Cmp::Ge, -0.65), (3, false, Cmp::Lt, 0.75), (4, false, Cmp::Ge, -0.45), (4, false, Cmp::Le, 1.00)] },
-    Idea { name: "Georgist", family: "Libertarian / crypto / exit", conds: &[(0, true, Cmp::Lt, 0.20), (1, false, Cmp::Ge, 0.60), (1, false, Cmp::Lt, 0.70), (2, false, Cmp::Ge, 0.60), (2, false, Cmp::Lt, 0.70), (3, false, Cmp::Ge, -0.45), (3, false, Cmp::Lt, -0.35), (4, false, Cmp::Ge, -0.25), (4, false, Cmp::Lt, -0.15)] },
-    Idea { name: "egoist / Stirnerite", family: "Libertarian / crypto / exit", conds: &[(0, true, Cmp::Lt, 0.55), (1, false, Cmp::Ge, -0.08), (1, false, Cmp::Lt, 0.70), (2, false, Cmp::Ge, -0.10), (2, false, Cmp::Lt, 0.17), (3, false, Cmp::Ge, -0.45), (3, false, Cmp::Le, 1.00), (4, false, Cmp::Ge, 0.15), (4, false, Cmp::Lt, 0.95)] },
-    Idea { name: "techno-authoritarian libertarian", family: "Libertarian / crypto / exit", conds: &[(0, false, Cmp::Ge, 0.85), (0, false, Cmp::Lt, 0.95), (1, false, Cmp::Ge, -0.38), (1, false, Cmp::Lt, 0.15), (2, false, Cmp::Ge, 0.15), (2, false, Cmp::Lt, 0.30), (3, false, Cmp::Ge, -0.25), (3, false, Cmp::Lt, 0.95), (4, false, Cmp::Ge, -0.15), (4, false, Cmp::Lt, 0.80)] },
-    Idea { name: "classical liberal conservative", family: "Libertarian / crypto / exit", conds: &[(0, false, Cmp::Gt, 0.35), (1, false, Cmp::Gt, -0.05), (2, false, Cmp::Lt, -0.55)] },
-    Idea { name: "traditional liberal", family: "Libertarian / crypto / exit", conds: &[(0, false, Cmp::Gt, 0.70), (1, false, Cmp::Gt, 0.20), (2, false, Cmp::Le, -0.50)] },
-    Idea { name: "anarcho-communist", family: "Left-anarchist / post-left", conds: &[(0, false, Cmp::Ge, -0.80), (0, false, Cmp::Lt, -0.70), (1, false, Cmp::Ge, 0.85), (1, false, Cmp::Lt, 0.95), (2, false, Cmp::Ge, 0.45), (2, false, Cmp::Lt, 0.55), (3, false, Cmp::Ge, -0.25), (3, false, Cmp::Lt, -0.15), (4, false, Cmp::Ge, 0.05), (4, false, Cmp::Lt, 0.15)] },
-    Idea { name: "anarcho-syndicalist", family: "Left-anarchist / post-left", conds: &[(0, false, Cmp::Ge, -0.80), (0, false, Cmp::Lt, -0.55), (1, false, Cmp::Ge, 0.67), (1, false, Cmp::Lt, 0.95), (2, false, Cmp::Ge, 0.42), (2, false, Cmp::Lt, 0.55), (3, false, Cmp::Ge, -0.25), (3, false, Cmp::Lt, 0.35), (4, false, Cmp::Ge, 0.05), (4, false, Cmp::Lt, 0.35)] },
-    Idea { name: "council communist", family: "Left-anarchist / post-left", conds: &[(0, false, Cmp::Ge, -0.80), (0, false, Cmp::Lt, -0.70), (1, false, Cmp::Ge, 0.85), (1, false, Cmp::Lt, 0.95), (2, false, Cmp::Ge, 0.45), (2, false, Cmp::Lt, 0.55), (3, false, Cmp::Ge, -0.25), (3, false, Cmp::Lt, -0.15), (4, false, Cmp::Ge, 0.05), (4, false, Cmp::Lt, 0.15)] },
-    Idea { name: "platformist", family: "Left-anarchist / post-left", conds: &[(0, false, Cmp::Ge, -0.80), (0, false, Cmp::Lt, -0.60), (1, false, Cmp::Ge, 0.70), (1, false, Cmp::Lt, 0.95), (2, false, Cmp::Ge, 0.42), (2, false, Cmp::Lt, 0.55), (3, false, Cmp::Ge, -0.25), (3, false, Cmp::Lt, 0.25), (4, false, Cmp::Ge, 0.05), (4, false, Cmp::Lt, 0.25)] },
-    Idea { name: "insurrectionist anarchist", family: "Left-anarchist / post-left", conds: &[(0, false, Cmp::Ge, -0.65), (0, false, Cmp::Lt, -0.55), (1, false, Cmp::Ge, 0.85), (1, false, Cmp::Lt, 0.95), (2, false, Cmp::Ge, 0.00), (2, false, Cmp::Lt, 0.10), (3, false, Cmp::Ge, 0.65), (3, false, Cmp::Lt, 0.75), (4, false, Cmp::Ge, 0.75), (4, false, Cmp::Lt, 0.85)] },
-    Idea { name: "situationist / post-leftist", family: "Left-anarchist / post-left", conds: &[(0, false, Cmp::Ge, -0.80), (0, false, Cmp::Lt, -0.55), (1, false, Cmp::Ge, 0.67), (1, false, Cmp::Lt, 0.95), (2, false, Cmp::Ge, 0.00), (2, false, Cmp::Lt, 0.55), (3, false, Cmp::Ge, -0.25), (3, false, Cmp::Lt, 0.75), (4, false, Cmp::Ge, 0.05), (4, false, Cmp::Lt, 0.85)] },
-    Idea { name: "democratic confederalist (Öcalan-style)", family: "Left-anarchist / post-left", conds: &[(0, false, Cmp::Ge, -0.80), (0, false, Cmp::Lt, -0.70), (1, false, Cmp::Ge, 0.85), (1, false, Cmp::Lt, 0.95), (2, false, Cmp::Ge, 0.45), (2, false, Cmp::Lt, 0.55), (3, false, Cmp::Ge, -0.25), (3, false, Cmp::Lt, -0.15), (4, false, Cmp::Ge, 0.05), (4, false, Cmp::Lt, 0.15)] },
-    Idea { name: "communalist (Bookchin-style)", family: "Left-anarchist / post-left", conds: &[(0, false, Cmp::Ge, -0.80), (0, false, Cmp::Lt, -0.55), (1, false, Cmp::Ge, 0.67), (1, false, Cmp::Lt, 0.95), (2, false, Cmp::Ge, 0.42), (2, false, Cmp::Lt, 0.55), (3, false, Cmp::Ge, -0.25), (3, false, Cmp::Lt, 0.35), (4, false, Cmp::Ge, 0.05), (4, false, Cmp::Lt, 0.35)] },
-    Idea { name: "social ecologist", family: "Left-anarchist / post-left", conds: &[(0, false, Cmp::Ge, -0.80), (0, false, Cmp::Lt, -0.55), (1, false, Cmp::Ge, 0.67), (1, false, Cmp::Lt, 0.95), (2, false, Cmp::Ge, 0.42), (2, false, Cmp::Lt, 0.55), (3, false, Cmp::Ge, -0.25), (3, false, Cmp::Lt, 0.35), (4, false, Cmp::Ge, 0.05), (4, false, Cmp::Lt, 0.35)] },
-    Idea { name: "anti-work / post-work advocate", family: "Left-anarchist / post-left", conds: &[(0, false, Cmp::Lt, -0.40), (1, false, Cmp::Gt, 0.55), (2, false, Cmp::Gt, 0.50)] },
-    Idea { name: "anarcho-primitivist", family: "Anarcho-primitivism / anti-civ / deep green", conds: &[(0, false, Cmp::Ge, -0.90), (0, false, Cmp::Lt, -0.80), (1, false, Cmp::Ge, 0.60), (1, false, Cmp::Lt, 0.70), (2, false, Cmp::Ge, -0.58), (2, false, Cmp::Lt, -0.48), (3, false, Cmp::Ge, -0.25), (3, false, Cmp::Lt, -0.15), (4, false, Cmp::Ge, 0.85), (4, false, Cmp::Lt, 0.95)] },
-    Idea { name: "anti-civ rewilding advocate", family: "Anarcho-primitivism / anti-civ / deep green", conds: &[(0, false, Cmp::Ge, -0.90), (0, false, Cmp::Lt, -0.80), (1, false, Cmp::Ge, 0.60), (1, false, Cmp::Lt, 0.70), (2, false, Cmp::Ge, -0.58), (2, false, Cmp::Lt, -0.48), (3, false, Cmp::Ge, -0.25), (3, false, Cmp::Lt, -0.15), (4, false, Cmp::Ge, 0.85), (4, false, Cmp::Lt, 0.95)] },
-    Idea { name: "neo-Luddite", family: "Anarcho-primitivism / anti-civ / deep green", conds: &[(0, false, Cmp::Ge, -0.90), (0, false, Cmp::Lt, -0.80), (1, false, Cmp::Ge, 0.60), (1, false, Cmp::Lt, 0.70), (2, false, Cmp::Ge, -0.58), (2, false, Cmp::Lt, -0.48), (3, false, Cmp::Ge, -0.25), (3, false, Cmp::Lt, -0.15), (4, false, Cmp::Ge, 0.85), (4, false, Cmp::Lt, 0.95)] },
-    Idea { name: "deep ecologist / Earth First!-style", family: "Anarcho-primitivism / anti-civ / deep green", conds: &[(0, false, Cmp::Le, -0.50), (1, false, Cmp::Gt, 0.55), (2, false, Cmp::Gt, -0.20), (2, false, Cmp::Lt, -0.10)] },
-    Idea { name: "left accelerationist", family: "Accelerationism / futures", conds: &[(0, false, Cmp::Le, -0.50), (1, false, Cmp::Gt, 0.40), (2, false, Cmp::Gt, 0.62)] },
-    Idea { name: "FALGSC (fully automated luxury gay space communist)", family: "Accelerationism / futures", conds: &[(0, false, Cmp::Lt, -0.60), (1, false, Cmp::Gt, 0.40), (2, false, Cmp::Gt, 0.70)] },
-    Idea { name: "post-scarcity communist", family: "Accelerationism / futures", conds: &[(0, false, Cmp::Lt, -0.60), (1, false, Cmp::Gt, 0.10), (2, false, Cmp::Ge, 0.55)] },
-    Idea { name: "techno-socialist", family: "Accelerationism / futures", conds: &[(0, false, Cmp::Le, -0.50), (1, false, Cmp::Gt, 0.10), (2, false, Cmp::Ge, 0.55)] },
-    Idea { name: "singularitarian", family: "Accelerationism / futures", conds: &[(0, false, Cmp::Ge, -0.15), (0, false, Cmp::Lt, 0.95), (1, false, Cmp::Ge, -0.38), (1, false, Cmp::Lt, 0.70), (2, false, Cmp::Ge, 0.15), (2, false, Cmp::Lt, 0.85), (3, false, Cmp::Ge, -0.45), (3, false, Cmp::Lt, 0.95), (4, false, Cmp::Ge, -0.25), (4, false, Cmp::Lt, 0.80)] },
-    Idea { name: "anarcho-transhumanist", family: "Accelerationism / futures", conds: &[(1, false, Cmp::Gt, 0.80), (2, false, Cmp::Gt, 0.80)] },
-    Idea { name: "technocratic transhumanist", family: "Accelerationism / futures", conds: &[(1, false, Cmp::Lt, -0.32), (2, false, Cmp::Gt, 0.80)] },
-    Idea { name: "cyberocracy advocate / AI-state", family: "Accelerationism / futures", conds: &[(1, false, Cmp::Lt, -0.53), (2, false, Cmp::Gt, 0.35)] },
-    Idea { name: "techno-feudalist", family: "Accelerationism / futures", conds: &[(0, false, Cmp::Gt, 0.55), (1, false, Cmp::Lt, -0.57), (2, false, Cmp::Gt, 0.40)] },
-    Idea { name: "neocameralist", family: "Accelerationism / futures", conds: &[(0, false, Cmp::Ge, 0.50), (0, false, Cmp::Lt, 1.00), (1, false, Cmp::Ge, -0.82), (1, false, Cmp::Lt, -0.70), (2, false, Cmp::Ge, -0.45), (2, false, Cmp::Lt, -0.33), (3, false, Cmp::Ge, 0.15), (3, false, Cmp::Lt, 0.35), (4, false, Cmp::Ge, 0.25), (4, false, Cmp::Lt, 0.55)] },
-    Idea { name: "xenofeminist", family: "Accelerationism / futures", conds: &[(1, false, Cmp::Gt, 0.38), (2, false, Cmp::Gt, 0.70)] },
-    Idea { name: "cyberfeminist", family: "Accelerationism / futures", conds: &[(1, false, Cmp::Gt, 0.35), (2, false, Cmp::Gt, 0.60)] },
-    Idea { name: "post-genderist", family: "Accelerationism / futures", conds: &[(0, false, Cmp::Ge, -0.45), (0, false, Cmp::Lt, -0.35), (1, false, Cmp::Ge, 0.70), (1, false, Cmp::Lt, 0.80), (2, false, Cmp::Ge, 0.63), (2, false, Cmp::Lt, 0.73), (3, false, Cmp::Ge, 0.25), (3, false, Cmp::Lt, 0.35), (4, false, Cmp::Ge, -0.25), (4, false, Cmp::Lt, -0.15)] },
-    Idea { name: "ecomodernist", family: "Green-tech / governance futures", conds: &[(0, false, Cmp::Ge, 0.75), (0, false, Cmp::Lt, 0.95), (1, false, Cmp::Ge, 0.72), (1, false, Cmp::Lt, 0.98), (2, false, Cmp::Ge, 0.40), (2, false, Cmp::Lt, 0.55), (3, false, Cmp::Ge, -0.55), (3, false, Cmp::Lt, -0.25), (4, false, Cmp::Ge, -0.65), (4, false, Cmp::Lt, 0.35)] },
-    Idea { name: "solarpunk", family: "Green-tech / governance futures", conds: &[(0, false, Cmp::Ge, -0.45), (0, false, Cmp::Lt, -0.35), (1, false, Cmp::Ge, 0.70), (1, false, Cmp::Lt, 0.80), (2, false, Cmp::Ge, 0.63), (2, false, Cmp::Lt, 0.73), (3, false, Cmp::Ge, 0.25), (3, false, Cmp::Lt, 0.35), (4, false, Cmp::Ge, -0.25), (4, false, Cmp::Lt, -0.15)] },
-    Idea { name: "lunarpunk", family: "Green-tech / governance futures", conds: &[(0, false, Cmp::Ge, -0.45), (0, false, Cmp::Lt, -0.35), (1, false, Cmp::Ge, 0.70), (1, false, Cmp::Lt, 0.80), (2, false, Cmp::Ge, 0.63), (2, false, Cmp::Lt, 0.73), (3, false, Cmp::Ge, 0.25), (3, false, Cmp::Lt, 0.35), (4, false, Cmp::Ge, -0.25), (4, false, Cmp::Lt, -0.15)] },
-    Idea { name: "degrowth advocate", family: "Green-tech / governance futures", conds: &[(0, false, Cmp::Lt, -0.40), (1, false, Cmp::Ge, 0.50), (2, false, Cmp::Gt, 0.23), (2, false, Cmp::Lt, 0.33)] },
-    Idea { name: "longtermist", family: "Green-tech / governance futures", conds: &[(0, true, Cmp::Lt, 0.45), (1, false, Cmp::Ge, 0.60), (1, false, Cmp::Lt, 0.70), (2, false, Cmp::Ge, 0.60), (2, false, Cmp::Lt, 0.70), (3, false, Cmp::Ge, -0.45), (3, false, Cmp::Lt, -0.35), (4, false, Cmp::Ge, -0.25), (4, false, Cmp::Lt, -0.15)] },
-    Idea { name: "effective altruist", family: "Green-tech / governance futures", conds: &[(0, false, Cmp::Gt, 0.30), (1, false, Cmp::Gt, 0.40), (2, false, Cmp::Ge, 0.45), (3, false, Cmp::Lt, 0.20)] },
-    Idea { name: "futarchist", family: "Green-tech / governance futures", conds: &[(0, false, Cmp::Ge, 0.75), (0, false, Cmp::Lt, 0.95), (1, false, Cmp::Ge, 0.65), (1, false, Cmp::Lt, 0.98), (2, false, Cmp::Ge, 0.25), (2, false, Cmp::Lt, 0.55), (3, false, Cmp::Ge, -0.55), (3, false, Cmp::Lt, -0.25), (4, false, Cmp::Ge, -0.65), (4, false, Cmp::Lt, 0.35)] },
-    Idea { name: "lottocratic / sortitionist", family: "Green-tech / governance futures", conds: &[(0, false, Cmp::Ge, -0.80), (0, false, Cmp::Lt, -0.30), (1, false, Cmp::Ge, 0.75), (1, false, Cmp::Lt, 0.95), (2, false, Cmp::Ge, 0.00), (2, false, Cmp::Lt, 0.62), (3, false, Cmp::Ge, -0.65), (3, false, Cmp::Lt, 0.75), (4, false, Cmp::Ge, -0.45), (4, false, Cmp::Lt, 0.85)] },
-    Idea { name: "liquid democracy advocate", family: "Green-tech / governance futures", conds: &[(0, false, Cmp::Ge, -0.80), (0, false, Cmp::Lt, 0.95), (1, false, Cmp::Ge, 0.60), (1, false, Cmp::Lt, 0.98), (2, false, Cmp::Ge, 0.00), (2, false, Cmp::Lt, 0.73), (3, false, Cmp::Ge, -0.65), (3, false, Cmp::Lt, 0.75), (4, false, Cmp::Ge, -0.65), (4, false, Cmp::Lt, 0.85)] },
-    Idea { name: "Russian cosmist", family: "Russian cosmism / God-building", conds: &[(0, false, Cmp::Lt, -0.40), (1, false, Cmp::Ge, 0.25), (2, false, Cmp::Gt, 0.45)] },
-    Idea { name: "God-builder (bogostroitel)", family: "Russian cosmism / God-building", conds: &[(0, false, Cmp::Lt, -0.40), (1, false, Cmp::Gt, 0.20), (2, false, Cmp::Gt, 0.38), (2, false, Cmp::Lt, 0.70)] },
-    Idea { name: "bioconservative", family: "Bioconservatism / anti-enhancement", conds: &[(0, false, Cmp::Ge, -0.85), (0, false, Cmp::Lt, -0.25), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.15), (2, false, Cmp::Ge, -0.98), (2, false, Cmp::Lt, -0.70), (3, false, Cmp::Ge, -0.45), (3, false, Cmp::Lt, 0.95), (4, false, Cmp::Ge, 0.15), (4, false, Cmp::Lt, 0.95)] },
-    Idea { name: "religious bioconservative", family: "Bioconservatism / anti-enhancement", conds: &[(0, false, Cmp::Ge, -0.80), (0, false, Cmp::Lt, -0.70), (1, false, Cmp::Ge, -0.25), (1, false, Cmp::Lt, -0.15), (2, false, Cmp::Ge, -0.98), (2, false, Cmp::Lt, -0.88), (3, false, Cmp::Ge, -0.45), (3, false, Cmp::Lt, -0.35), (4, false, Cmp::Ge, 0.85), (4, false, Cmp::Lt, 0.95)] },
-    Idea { name: "left bioconservative", family: "Bioconservatism / anti-enhancement", conds: &[(0, false, Cmp::Lt, -0.40), (1, false, Cmp::Gt, 0.35), (2, false, Cmp::Ge, -0.00), (2, false, Cmp::Lt, 0.10)] },
-    Idea { name: "Evolian traditionalist", family: "Traditionalist / authoritarian right", conds: &[(0, false, Cmp::Ge, -0.90), (0, false, Cmp::Lt, -0.65), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.80), (2, false, Cmp::Ge, -0.93), (2, false, Cmp::Lt, -0.50), (3, false, Cmp::Ge, 0.35), (3, false, Cmp::Lt, 0.95), (4, false, Cmp::Ge, 0.25), (4, false, Cmp::Lt, 0.95)] },
-    Idea { name: "Guénonian perennialist", family: "Traditionalist / authoritarian right", conds: &[(0, false, Cmp::Ge, -0.90), (0, false, Cmp::Lt, -0.65), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.80), (2, false, Cmp::Ge, -0.93), (2, false, Cmp::Lt, -0.50), (3, false, Cmp::Ge, 0.35), (3, false, Cmp::Lt, 0.95), (4, false, Cmp::Ge, 0.25), (4, false, Cmp::Lt, 0.95)] },
-    Idea { name: "eco-fascist", family: "Traditionalist / authoritarian right", conds: &[(0, false, Cmp::Ge, -0.85), (0, false, Cmp::Lt, -0.65), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.85), (2, false, Cmp::Ge, -0.93), (2, false, Cmp::Lt, -0.77), (3, false, Cmp::Ge, 0.45), (3, false, Cmp::Lt, 0.95), (4, false, Cmp::Ge, 0.45), (4, false, Cmp::Lt, 0.75)] },
-    Idea { name: "environmental authoritarian", family: "Traditionalist / authoritarian right", conds: &[(0, false, Cmp::Ge, -0.90), (0, false, Cmp::Lt, -0.35), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.77), (2, false, Cmp::Ge, -0.93), (2, false, Cmp::Lt, -0.50), (3, false, Cmp::Ge, -0.05), (3, false, Cmp::Lt, 0.95), (4, false, Cmp::Ge, 0.05), (4, false, Cmp::Lt, 0.95)] },
-    Idea { name: "national-anarchist", family: "Traditionalist / authoritarian right", conds: &[(0, false, Cmp::Lt, -0.10), (1, false, Cmp::Gt, -0.07), (1, false, Cmp::Lt, 0.03), (2, false, Cmp::Lt, -0.70)] },
-    Idea { name: "national-bolshevik (Nazbol)", family: "Traditionalist / authoritarian right", conds: &[(0, false, Cmp::Ge, -0.90), (0, false, Cmp::Lt, -0.75), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.80), (2, false, Cmp::Ge, -0.93), (2, false, Cmp::Lt, -0.25), (3, false, Cmp::Ge, 0.25), (3, false, Cmp::Lt, 0.95), (4, false, Cmp::Ge, 0.25), (4, false, Cmp::Lt, 0.95)] },
-    Idea { name: "Eurasianist / Duginist", family: "Traditionalist / authoritarian right", conds: &[(0, false, Cmp::Ge, -0.90), (0, false, Cmp::Lt, -0.75), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.88), (2, false, Cmp::Ge, -0.93), (2, false, Cmp::Lt, -0.60), (3, false, Cmp::Ge, 0.85), (3, false, Cmp::Lt, 0.95), (4, false, Cmp::Ge, 0.65), (4, false, Cmp::Lt, 0.95)] },
-    Idea { name: "Strasserist", family: "Traditionalist / authoritarian right", conds: &[(0, false, Cmp::Ge, -0.90), (0, false, Cmp::Lt, -0.65), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.80), (2, false, Cmp::Ge, -0.93), (2, false, Cmp::Lt, -0.50), (3, false, Cmp::Ge, 0.35), (3, false, Cmp::Lt, 0.95), (4, false, Cmp::Ge, 0.25), (4, false, Cmp::Lt, 0.95)] },
-    Idea { name: "Falangist", family: "Traditionalist / authoritarian right", conds: &[(0, false, Cmp::Ge, -0.90), (0, false, Cmp::Lt, -0.50), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.85), (2, false, Cmp::Ge, -0.93), (2, false, Cmp::Lt, -0.45), (3, false, Cmp::Ge, -0.35), (3, false, Cmp::Lt, 0.95), (4, false, Cmp::Ge, 0.25), (4, false, Cmp::Lt, 0.95)] },
-    Idea { name: "paleoconservative", family: "Traditionalist / authoritarian right", conds: &[(0, false, Cmp::Ge, 0.50), (0, false, Cmp::Lt, 0.70), (1, false, Cmp::Ge, -0.82), (1, false, Cmp::Lt, -0.65), (2, false, Cmp::Ge, -0.45), (2, false, Cmp::Lt, -0.35), (3, false, Cmp::Ge, 0.25), (3, false, Cmp::Lt, 0.75), (4, false, Cmp::Ge, 0.45), (4, false, Cmp::Lt, 0.85)] },
-    Idea { name: "MAGA populist", family: "Traditionalist / authoritarian right", conds: &[(0, false, Cmp::Ge, 0.20), (0, false, Cmp::Lt, 1.00), (1, false, Cmp::Ge, -0.95), (1, false, Cmp::Lt, -0.70), (2, false, Cmp::Ge, -0.50), (2, false, Cmp::Lt, -0.33), (3, false, Cmp::Ge, 0.15), (3, false, Cmp::Lt, 0.45), (4, false, Cmp::Ge, 0.05), (4, false, Cmp::Lt, 0.55)] },
-    Idea { name: "religious traditionalist", family: "religious", conds: &[(0, false, Cmp::Ge, -0.90), (0, false, Cmp::Lt, 1.00), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.63), (2, false, Cmp::Ge, -0.93), (2, false, Cmp::Lt, -0.28), (3, false, Cmp::Ge, -0.65), (3, false, Cmp::Lt, 1.00), (4, false, Cmp::Ge, -0.25), (4, false, Cmp::Lt, 0.95)] },
-    Idea { name: "race realist / HBD-aware", family: "Traditionalist / authoritarian right", conds: &[(0, false, Cmp::Ge, -0.90), (0, false, Cmp::Lt, 1.00), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.57), (2, false, Cmp::Ge, -0.93), (2, false, Cmp::Lt, -0.28), (3, false, Cmp::Ge, -0.65), (3, false, Cmp::Lt, 1.00), (4, false, Cmp::Ge, -0.25), (4, false, Cmp::Lt, 0.95)] },
-    Idea { name: "conservative anti-woke", family: "Traditionalist / authoritarian right", conds: &[(0, false, Cmp::Ge, 0.20), (0, false, Cmp::Lt, 1.00), (1, false, Cmp::Ge, -0.95), (1, false, Cmp::Lt, -0.65), (2, false, Cmp::Ge, -0.50), (2, false, Cmp::Lt, -0.33), (3, false, Cmp::Ge, 0.15), (3, false, Cmp::Lt, 0.75), (4, false, Cmp::Ge, 0.05), (4, false, Cmp::Lt, 0.85)] },
-    Idea { name: "identitarian", family: "Traditionalist / authoritarian right", conds: &[(0, false, Cmp::Ge, -0.90), (0, false, Cmp::Lt, 1.00), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.57), (2, false, Cmp::Ge, -0.93), (2, false, Cmp::Lt, -0.28), (3, false, Cmp::Ge, -0.65), (3, false, Cmp::Lt, 1.00), (4, false, Cmp::Ge, -0.25), (4, false, Cmp::Lt, 0.95)] },
-    Idea { name: "ethno-pluralist", family: "Traditionalist / authoritarian right", conds: &[(0, true, Cmp::Lt, 0.45), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.63), (2, false, Cmp::Ge, -0.87), (2, false, Cmp::Lt, -0.28), (3, false, Cmp::Ge, -0.65), (3, false, Cmp::Lt, 1.00), (4, false, Cmp::Ge, -0.25), (4, false, Cmp::Lt, 0.65)] },
-    Idea { name: "authoritarian state capitalist", family: "Traditionalist / authoritarian right", conds: &[(0, false, Cmp::Ge, -0.55), (0, false, Cmp::Lt, 0.05), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.85), (2, false, Cmp::Ge, -0.62), (2, false, Cmp::Lt, -0.20), (3, false, Cmp::Ge, -0.25), (3, false, Cmp::Lt, 0.85), (4, false, Cmp::Ge, 0.35), (4, false, Cmp::Lt, 0.75)] },
-    Idea { name: "Marxist-Leninist (vanguardist)", family: "Marxist-Leninist / 20th-century left", conds: &[(0, false, Cmp::Ge, -1.00), (0, false, Cmp::Lt, -0.85), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.90), (2, false, Cmp::Ge, 0.00), (2, false, Cmp::Lt, 0.20), (3, false, Cmp::Ge, -0.25), (3, false, Cmp::Lt, -0.15), (4, false, Cmp::Ge, 0.95), (4, false, Cmp::Le, 1.00)] },
-    Idea { name: "Trotskyist", family: "Marxist-Leninist / 20th-century left", conds: &[(0, false, Cmp::Lt, -0.85), (1, false, Cmp::Lt, -0.60), (2, false, Cmp::Ge, 0.50), (4, false, Cmp::Gt, 0.45)] },
-    Idea { name: "Maoist", family: "Marxist-Leninist / 20th-century left", conds: &[(0, false, Cmp::Ge, -1.00), (0, false, Cmp::Lt, -0.90), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.94), (2, false, Cmp::Ge, 0.00), (2, false, Cmp::Lt, 0.10), (3, false, Cmp::Ge, -0.25), (3, false, Cmp::Lt, -0.15), (4, false, Cmp::Ge, 0.95), (4, false, Cmp::Le, 1.00)] },
-    Idea { name: "Hoxhaist", family: "Marxist-Leninist / 20th-century left", conds: &[(0, false, Cmp::Ge, -1.00), (0, false, Cmp::Lt, -0.90), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.94), (2, false, Cmp::Ge, 0.00), (2, false, Cmp::Lt, 0.10), (3, false, Cmp::Ge, -0.25), (3, false, Cmp::Lt, -0.15), (4, false, Cmp::Ge, 0.95), (4, false, Cmp::Le, 1.00)] },
-    Idea { name: "Juche", family: "Marxist-Leninist / 20th-century left", conds: &[(0, false, Cmp::Ge, -0.90), (0, false, Cmp::Lt, -0.75), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.88), (2, false, Cmp::Ge, -0.93), (2, false, Cmp::Lt, -0.60), (3, false, Cmp::Ge, 0.85), (3, false, Cmp::Lt, 0.95), (4, false, Cmp::Ge, 0.65), (4, false, Cmp::Lt, 0.95)] },
-    Idea { name: "Ba'athist", family: "Marxist-Leninist / 20th-century left", conds: &[(0, false, Cmp::Gt, -0.80), (0, false, Cmp::Lt, -0.50), (1, false, Cmp::Lt, -0.78), (2, false, Cmp::Gt, -0.10), (2, false, Cmp::Lt, 0.35)] },
-    Idea { name: "Chavista / Bolivarian", family: "Marxist-Leninist / 20th-century left", conds: &[(0, false, Cmp::Lt, -0.60), (1, false, Cmp::Gt, -0.27), (1, false, Cmp::Lt, -0.17), (2, false, Cmp::Gt, 0.20)] },
-    Idea { name: "Peronist", family: "Marxist-Leninist / 20th-century left", conds: &[(0, false, Cmp::Lt, -0.40), (1, false, Cmp::Gt, -0.28), (1, false, Cmp::Le, -0.17), (2, false, Cmp::Gt, -0.15), (2, false, Cmp::Lt, 0.35)] },
-    Idea { name: "Dengist / reform-communist", family: "Marxist-Leninist / 20th-century left", conds: &[(0, false, Cmp::Gt, -0.10), (0, false, Cmp::Lt, 0.40), (1, false, Cmp::Lt, -0.55), (2, false, Cmp::Lt, 0.10), (4, false, Cmp::Lt, -0.20)] },
-    Idea { name: "social democrat", family: "Marxist-Leninist / 20th-century left", conds: &[(0, false, Cmp::Ge, -0.40), (0, false, Cmp::Lt, -0.30), (1, false, Cmp::Ge, 0.75), (1, false, Cmp::Lt, 0.85), (2, false, Cmp::Ge, 0.52), (2, false, Cmp::Lt, 0.62), (3, false, Cmp::Ge, -0.65), (3, false, Cmp::Lt, -0.55), (4, false, Cmp::Ge, -0.45), (4, false, Cmp::Lt, -0.35)] },
-    Idea { name: "reformist liberal", family: "Marxist-Leninist / 20th-century left", conds: &[(0, false, Cmp::Ge, 0.85), (0, false, Cmp::Lt, 0.95), (1, false, Cmp::Ge, 0.88), (1, false, Cmp::Lt, 0.98), (2, false, Cmp::Ge, 0.40), (2, false, Cmp::Lt, 0.50), (3, false, Cmp::Ge, -0.55), (3, false, Cmp::Lt, -0.45), (4, false, Cmp::Ge, -0.65), (4, false, Cmp::Lt, -0.55)] },
-    // ── Internet-native subcultures the five axes can barely see ──────────
-    Idea { name: "patsoc / internet tankie", family: "Marxist-Leninist / 20th-century left", conds: &[(0, false, Cmp::Ge, -0.95), (0, false, Cmp::Lt, -0.80), (1, false, Cmp::Ge, -0.87), (1, false, Cmp::Lt, -0.67), (2, false, Cmp::Ge, 0.05), (2, false, Cmp::Lt, 0.27), (3, false, Cmp::Ge, 0.15), (3, false, Cmp::Lt, 0.35), (4, false, Cmp::Ge, 0.65), (4, false, Cmp::Lt, 0.85)] },
-    Idea { name: "trad-futurist", family: "Accelerationism / futures", conds: &[(0, false, Cmp::Ge, 0.15), (0, false, Cmp::Lt, 0.25), (1, false, Cmp::Ge, -0.55), (1, false, Cmp::Lt, -0.45), (2, false, Cmp::Ge, 0.00), (2, false, Cmp::Lt, 0.10), (3, false, Cmp::Ge, 0.75), (3, false, Cmp::Lt, 0.85), (4, false, Cmp::Ge, 0.35), (4, false, Cmp::Lt, 0.45)] },
-    Idea { name: "anti-modern vitalist", family: "Pagan / vitalist", conds: &[(0, false, Cmp::Ge, -0.90), (0, false, Cmp::Lt, -0.55), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.80), (2, false, Cmp::Ge, -0.93), (2, false, Cmp::Lt, -0.60), (3, false, Cmp::Ge, 0.45), (3, false, Cmp::Lt, 0.95), (4, false, Cmp::Ge, 0.25), (4, false, Cmp::Lt, 0.95)] },
-    Idea { name: "integralist (theocratic)", family: "Integralist", conds: &[(0, false, Cmp::Ge, -0.85), (0, false, Cmp::Lt, 0.30), (1, false, Cmp::Ge, -0.95), (1, false, Cmp::Lt, -0.75), (2, false, Cmp::Ge, -0.87), (2, false, Cmp::Lt, -0.40), (3, false, Cmp::Ge, 0.15), (3, false, Cmp::Lt, 0.75), (4, false, Cmp::Ge, 0.05), (4, false, Cmp::Lt, 0.35)] },
-    Idea { name: "conspiracy populist", family: "Crank / conspiracy", conds: &[(0, false, Cmp::Ge, -0.90), (0, false, Cmp::Lt, -0.15), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.55), (2, false, Cmp::Ge, -0.93), (2, false, Cmp::Lt, -0.40), (3, false, Cmp::Ge, 0.85), (3, false, Cmp::Lt, 1.00), (4, false, Cmp::Ge, 0.45), (4, false, Cmp::Lt, 0.95)] },
-    Idea { name: "eschatological crank", family: "Crank / conspiracy", conds: &[(0, false, Cmp::Ge, -0.55), (0, false, Cmp::Lt, -0.45), (1, false, Cmp::Ge, -0.08), (1, false, Cmp::Lt, 0.02), (2, false, Cmp::Ge, -0.10), (2, false, Cmp::Lt, 0.00), (3, false, Cmp::Ge, 0.95), (3, false, Cmp::Le, 1.00), (4, false, Cmp::Ge, 0.85), (4, false, Cmp::Lt, 0.95)] },
+    Idea { name: "verticalist (siloviki state)", name_ru: "вертикалист (силовое государство)", family: "Russian power", conds: &[(0, false, Cmp::Ge, -0.55), (0, false, Cmp::Lt, -0.10), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.70), (2, false, Cmp::Ge, -0.25), (2, false, Cmp::Lt, 0.00), (3, false, Cmp::Ge, -0.05), (3, false, Cmp::Lt, 0.20), (4, false, Cmp::Ge, 0.65), (4, false, Cmp::Le, 1.00)] },
+    Idea { name: "sovereign postmodernist", name_ru: "суверенный постмодернист", family: "Russian power", conds: &[(0, false, Cmp::Ge, -0.65), (0, false, Cmp::Lt, -0.45), (1, false, Cmp::Ge, -0.85), (1, false, Cmp::Lt, -0.65), (2, false, Cmp::Ge, 0.05), (2, false, Cmp::Lt, 0.25), (3, false, Cmp::Ge, 0.60), (3, false, Cmp::Lt, 0.80), (4, false, Cmp::Ge, 0.60), (4, false, Cmp::Lt, 0.80)] },
+    Idea { name: "nuclear realist", name_ru: "ядерный реалист", family: "Russian power", conds: &[(0, false, Cmp::Ge, -0.40), (0, false, Cmp::Lt, -0.20), (1, false, Cmp::Ge, -0.65), (1, false, Cmp::Lt, -0.45), (2, false, Cmp::Ge, -0.10), (2, false, Cmp::Lt, 0.10), (3, false, Cmp::Ge, 0.15), (3, false, Cmp::Lt, 0.35), (4, false, Cmp::Ge, 0.90), (4, false, Cmp::Le, 1.00)] },
+    Idea { name: "state TV propagandist", name_ru: "государственный пропагандист", family: "Russian power", conds: &[(0, false, Cmp::Ge, -0.50), (0, false, Cmp::Lt, -0.30), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.85), (2, false, Cmp::Ge, -0.40), (2, false, Cmp::Lt, -0.20), (3, false, Cmp::Ge, 0.35), (3, false, Cmp::Lt, 0.55), (4, false, Cmp::Ge, 0.85), (4, false, Cmp::Le, 1.00)] },
+    Idea { name: "Russian imperialist", name_ru: "русский имперец", family: "Russian imperial right", conds: &[(0, false, Cmp::Ge, -0.95), (0, false, Cmp::Lt, -0.75), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.80), (2, false, Cmp::Ge, -0.55), (2, false, Cmp::Lt, -0.35), (3, false, Cmp::Ge, 0.65), (3, false, Cmp::Lt, 0.85), (4, false, Cmp::Ge, 0.80), (4, false, Cmp::Le, 1.00)] },
+    Idea { name: "Orthodox imperialist", name_ru: "православный империалист", family: "Russian imperial right", conds: &[(0, false, Cmp::Ge, -0.50), (0, false, Cmp::Lt, -0.05), (1, false, Cmp::Ge, -0.95), (1, false, Cmp::Lt, -0.70), (2, false, Cmp::Ge, -0.80), (2, false, Cmp::Lt, -0.50), (3, false, Cmp::Ge, 0.40), (3, false, Cmp::Lt, 0.70), (4, false, Cmp::Ge, 0.60), (4, false, Cmp::Lt, 0.95)] },
+    Idea { name: "irredentist militant", name_ru: "ирредентист-милитарист", family: "Russian imperial right", conds: &[(0, false, Cmp::Ge, -0.70), (0, false, Cmp::Lt, -0.50), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.85), (2, false, Cmp::Ge, -0.55), (2, false, Cmp::Lt, -0.35), (3, false, Cmp::Ge, 0.00), (3, false, Cmp::Lt, 0.20), (4, false, Cmp::Ge, 0.90), (4, false, Cmp::Le, 1.00)] },
+    Idea { name: "national-bolshevik (Nazbol)", name_ru: "национал-большевик (нацбол)", family: "Russian imperial right", conds: &[(0, false, Cmp::Ge, -0.90), (0, false, Cmp::Lt, -0.60), (1, false, Cmp::Ge, -0.95), (1, false, Cmp::Lt, -0.45), (2, false, Cmp::Ge, -0.40), (2, false, Cmp::Lt, -0.20), (3, false, Cmp::Ge, 0.35), (3, false, Cmp::Lt, 0.65), (4, false, Cmp::Ge, 0.65), (4, false, Cmp::Lt, 0.90)] },
+    Idea { name: "Eurasianist / Duginist", name_ru: "евразиец / дугинист", family: "Russian imperial right", conds: &[(0, false, Cmp::Ge, -0.95), (0, false, Cmp::Lt, -0.75), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.85), (2, false, Cmp::Ge, -0.75), (2, false, Cmp::Lt, -0.55), (3, false, Cmp::Ge, 0.80), (3, false, Cmp::Le, 1.00), (4, false, Cmp::Ge, 0.80), (4, false, Cmp::Le, 1.00)] },
+    Idea { name: "street ultra / vigilante", name_ru: "уличный ультрас", family: "Russian street ultra", conds: &[(0, false, Cmp::Ge, -0.55), (0, false, Cmp::Lt, -0.20), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.70), (2, false, Cmp::Ge, -0.65), (2, false, Cmp::Lt, -0.30), (3, false, Cmp::Ge, -0.25), (3, false, Cmp::Lt, 0.40), (4, false, Cmp::Ge, 0.50), (4, false, Cmp::Lt, 0.70)] },
+    Idea { name: "technocrat-manager", name_ru: "технократ-менеджер", family: "Russian technocracy", conds: &[(0, false, Cmp::Ge, 0.60), (0, false, Cmp::Lt, 0.80), (1, false, Cmp::Ge, -0.35), (1, false, Cmp::Lt, -0.15), (2, false, Cmp::Ge, 0.45), (2, false, Cmp::Lt, 0.65), (3, false, Cmp::Ge, -0.20), (3, false, Cmp::Lt, 0.00), (4, false, Cmp::Ge, -0.10), (4, false, Cmp::Lt, 0.10)] },
+    Idea { name: "fiscal liberal", name_ru: "фискальный либерал", family: "Russian technocracy", conds: &[(0, false, Cmp::Ge, 0.70), (0, false, Cmp::Lt, 0.90), (1, false, Cmp::Ge, 0.15), (1, false, Cmp::Lt, 0.35), (2, false, Cmp::Ge, 0.25), (2, false, Cmp::Lt, 0.45), (3, false, Cmp::Ge, -0.45), (3, false, Cmp::Lt, -0.25), (4, false, Cmp::Ge, -0.40), (4, false, Cmp::Lt, -0.20)] },
+    Idea { name: "warlord oligarch", name_ru: "военный олигарх", family: "Russian technocracy", conds: &[(0, false, Cmp::Ge, -0.50), (0, false, Cmp::Lt, -0.30), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.80), (2, false, Cmp::Ge, -0.20), (2, false, Cmp::Lt, 0.00), (3, false, Cmp::Ge, -0.30), (3, false, Cmp::Lt, -0.10), (4, false, Cmp::Ge, 0.80), (4, false, Cmp::Le, 1.00)] },
+    Idea { name: "anti-war entrepreneur", name_ru: "антивоенный предприниматель", family: "Russian business / IT", conds: &[(0, false, Cmp::Ge, 0.85), (0, false, Cmp::Le, 1.00), (1, false, Cmp::Ge, 0.25), (1, false, Cmp::Lt, 0.45), (2, false, Cmp::Ge, 0.20), (2, false, Cmp::Lt, 0.40), (3, false, Cmp::Ge, -0.60), (3, false, Cmp::Lt, -0.40), (4, false, Cmp::Ge, -0.75), (4, false, Cmp::Lt, -0.55)] },
+    Idea { name: "tech emigrant", name_ru: "техно-эмигрант", family: "Russian business / IT", conds: &[(0, false, Cmp::Ge, 0.65), (0, false, Cmp::Lt, 0.90), (1, false, Cmp::Ge, 0.25), (1, false, Cmp::Le, 1.00), (2, false, Cmp::Ge, 0.40), (2, false, Cmp::Lt, 0.80), (3, false, Cmp::Ge, 0.05), (3, false, Cmp::Lt, 0.35), (4, false, Cmp::Ge, -0.65), (4, false, Cmp::Lt, -0.40)] },
+    Idea { name: "opposition oligarch", name_ru: "олигарх-оппозиционер", family: "Russian business / IT", conds: &[(0, false, Cmp::Ge, 0.75), (0, false, Cmp::Lt, 0.95), (1, false, Cmp::Ge, 0.45), (1, false, Cmp::Lt, 0.65), (2, false, Cmp::Ge, 0.20), (2, false, Cmp::Lt, 0.40), (3, false, Cmp::Ge, -0.20), (3, false, Cmp::Lt, 0.00), (4, false, Cmp::Ge, -0.65), (4, false, Cmp::Lt, -0.45)] },
+    Idea { name: "anti-corruption liberal", name_ru: "антикоррупционный либерал", family: "Russian liberal opposition", conds: &[(0, false, Cmp::Ge, 0.45), (0, false, Cmp::Lt, 0.90), (1, false, Cmp::Ge, 0.60), (1, false, Cmp::Lt, 0.85), (2, false, Cmp::Ge, 0.20), (2, false, Cmp::Lt, 0.45), (3, false, Cmp::Ge, -0.55), (3, false, Cmp::Lt, -0.25), (4, false, Cmp::Ge, -0.50), (4, false, Cmp::Lt, 0.25)] },
+    Idea { name: "urbanist blogger", name_ru: "урбанист-блогер", family: "Russian liberal opposition", conds: &[(0, false, Cmp::Ge, 0.30), (0, false, Cmp::Lt, 0.55), (1, false, Cmp::Ge, 0.25), (1, false, Cmp::Lt, 0.80), (2, false, Cmp::Ge, 0.45), (2, false, Cmp::Lt, 0.70), (3, false, Cmp::Ge, -1.00), (3, false, Cmp::Lt, -0.55), (4, false, Cmp::Ge, -0.70), (4, false, Cmp::Lt, -0.45)] },
+    Idea { name: "libertarian socialist", name_ru: "либертарный социалист", family: "Russian left", conds: &[(0, false, Cmp::Ge, 0.75), (0, false, Cmp::Lt, 0.95), (1, false, Cmp::Ge, 0.80), (1, false, Cmp::Le, 1.00), (2, false, Cmp::Ge, 0.35), (2, false, Cmp::Lt, 0.55), (3, false, Cmp::Ge, -0.40), (3, false, Cmp::Lt, -0.20), (4, false, Cmp::Ge, -0.60), (4, false, Cmp::Lt, -0.40)] },
+    Idea { name: "Soviet left patriot", name_ru: "советский левый патриот", family: "Russian left", conds: &[(0, false, Cmp::Ge, -1.00), (0, false, Cmp::Lt, -0.50), (1, false, Cmp::Ge, -0.70), (1, false, Cmp::Lt, -0.40), (2, false, Cmp::Ge, -0.60), (2, false, Cmp::Lt, 0.10), (3, false, Cmp::Ge, -0.10), (3, false, Cmp::Lt, 0.15), (4, false, Cmp::Ge, 0.40), (4, false, Cmp::Lt, 0.75)] },
+    Idea { name: "Kremlin conspiracy theorist", name_ru: "кремлёвский конспиролог", family: "Russian conspiracy / cosmism", conds: &[(0, false, Cmp::Ge, -0.85), (0, false, Cmp::Lt, -0.65), (1, false, Cmp::Ge, -0.80), (1, false, Cmp::Lt, -0.60), (2, false, Cmp::Ge, -0.50), (2, false, Cmp::Lt, -0.30), (3, false, Cmp::Ge, 0.55), (3, false, Cmp::Lt, 0.75), (4, false, Cmp::Ge, 0.25), (4, false, Cmp::Lt, 0.45)] },
+    Idea { name: "Russian cosmist", name_ru: "русский космист", family: "Russian conspiracy / cosmism", conds: &[(0, false, Cmp::Ge, 0.40), (0, false, Cmp::Lt, 0.60), (1, false, Cmp::Ge, 0.10), (1, false, Cmp::Lt, 0.30), (2, false, Cmp::Ge, 0.85), (2, false, Cmp::Le, 1.00), (3, false, Cmp::Ge, 0.80), (3, false, Cmp::Le, 1.00), (4, false, Cmp::Ge, -0.10), (4, false, Cmp::Lt, 0.10)] },
+    Idea { name: "neoreactionary (NRx)", name_ru: "неореакционер (NRx)", family: "Post-liberal right", conds: &[(0, false, Cmp::Ge, 0.55), (0, false, Cmp::Lt, 0.75), (1, false, Cmp::Ge, -0.80), (1, false, Cmp::Lt, -0.60), (2, false, Cmp::Ge, -0.50), (2, false, Cmp::Lt, -0.30), (3, false, Cmp::Ge, 0.20), (3, false, Cmp::Lt, 0.40), (4, false, Cmp::Ge, 0.10), (4, false, Cmp::Lt, 0.30)] },
+    Idea { name: "Landian accelerationist", name_ru: "лэндианский акселерационист", family: "Post-liberal right", conds: &[(0, false, Cmp::Ge, 0.80), (0, false, Cmp::Le, 1.00), (1, false, Cmp::Ge, -0.43), (1, false, Cmp::Lt, -0.23), (2, false, Cmp::Ge, 0.15), (2, false, Cmp::Lt, 0.35), (3, false, Cmp::Ge, 0.80), (3, false, Cmp::Le, 1.00), (4, false, Cmp::Ge, 0.20), (4, false, Cmp::Lt, 0.40)] },
+    Idea { name: "Bronze Age mindset (BAPist)", name_ru: "мышление Бронзового века (BAPist)", family: "Post-liberal right", conds: &[(0, false, Cmp::Ge, -0.10), (0, false, Cmp::Lt, 0.10), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.83), (2, false, Cmp::Ge, -0.65), (2, false, Cmp::Lt, -0.45), (3, false, Cmp::Ge, 0.70), (3, false, Cmp::Lt, 0.90), (4, false, Cmp::Ge, 0.50), (4, false, Cmp::Lt, 0.70)] },
+    Idea { name: "MAGA populist", name_ru: "MAGA-популист", family: "Post-liberal right", conds: &[(0, false, Cmp::Ge, 0.25), (0, false, Cmp::Lt, 0.60), (1, false, Cmp::Ge, -0.65), (1, false, Cmp::Lt, -0.40), (2, false, Cmp::Ge, -0.45), (2, false, Cmp::Lt, -0.20), (3, false, Cmp::Ge, -0.25), (3, false, Cmp::Lt, 0.25), (4, false, Cmp::Ge, 0.50), (4, false, Cmp::Lt, 0.85)] },
+    Idea { name: "alt-right identitarian", name_ru: "альтрайт-идентитарист", family: "Post-liberal right", conds: &[(0, false, Cmp::Ge, -0.70), (0, false, Cmp::Lt, -0.50), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.80), (2, false, Cmp::Ge, -0.63), (2, false, Cmp::Lt, -0.43), (3, false, Cmp::Ge, -0.40), (3, false, Cmp::Lt, -0.20), (4, false, Cmp::Ge, 0.20), (4, false, Cmp::Lt, 0.40)] },
+    Idea { name: "manosphere strongman", name_ru: "маносферный силовик", family: "Post-liberal right", conds: &[(0, false, Cmp::Ge, 0.35), (0, false, Cmp::Lt, 0.55), (1, false, Cmp::Ge, -0.70), (1, false, Cmp::Lt, -0.50), (2, false, Cmp::Ge, -0.45), (2, false, Cmp::Lt, -0.25), (3, false, Cmp::Ge, -0.05), (3, false, Cmp::Lt, 0.15), (4, false, Cmp::Ge, 0.60), (4, false, Cmp::Lt, 0.80)] },
+    Idea { name: "traditionalist self-help guru", name_ru: "традиционалист-коуч", family: "Post-liberal right", conds: &[(0, false, Cmp::Ge, 0.05), (0, false, Cmp::Lt, 0.25), (1, false, Cmp::Ge, -0.55), (1, false, Cmp::Lt, -0.35), (2, false, Cmp::Ge, -0.60), (2, false, Cmp::Lt, -0.40), (3, false, Cmp::Ge, 0.45), (3, false, Cmp::Lt, 0.65), (4, false, Cmp::Ge, 0.15), (4, false, Cmp::Lt, 0.35)] },
+    Idea { name: "techno-monarchist", name_ru: "техномонархист", family: "Tech elite", conds: &[(0, false, Cmp::Ge, 0.65), (0, false, Cmp::Lt, 0.85), (1, false, Cmp::Ge, 0.15), (1, false, Cmp::Lt, 0.35), (2, false, Cmp::Ge, 0.85), (2, false, Cmp::Le, 1.00), (3, false, Cmp::Ge, 0.85), (3, false, Cmp::Le, 1.00), (4, false, Cmp::Ge, 0.25), (4, false, Cmp::Lt, 0.45)] },
+    Idea { name: "venture accelerationist", name_ru: "венчурный акселерационист", family: "Tech elite", conds: &[(0, false, Cmp::Ge, 0.80), (0, false, Cmp::Le, 1.00), (1, false, Cmp::Ge, 0.15), (1, false, Cmp::Lt, 0.35), (2, false, Cmp::Ge, 0.45), (2, false, Cmp::Lt, 0.65), (3, false, Cmp::Ge, 0.30), (3, false, Cmp::Lt, 0.50), (4, false, Cmp::Ge, 0.10), (4, false, Cmp::Lt, 0.30)] },
+    Idea { name: "techno-optimist (e/acc)", name_ru: "технооптимист (e/acc)", family: "Tech elite", conds: &[(0, false, Cmp::Ge, 0.45), (0, false, Cmp::Lt, 0.65), (1, false, Cmp::Ge, -0.10), (1, false, Cmp::Lt, 0.10), (2, false, Cmp::Ge, 0.85), (2, false, Cmp::Le, 1.00), (3, false, Cmp::Ge, 0.65), (3, false, Cmp::Lt, 0.85), (4, false, Cmp::Ge, 0.05), (4, false, Cmp::Lt, 0.25)] },
+    Idea { name: "crypto-libertarian", name_ru: "криптолибертарианец", family: "Tech elite", conds: &[(0, false, Cmp::Ge, 0.50), (0, false, Cmp::Le, 1.00), (1, false, Cmp::Ge, 0.70), (1, false, Cmp::Le, 1.00), (2, false, Cmp::Ge, 0.55), (2, false, Cmp::Lt, 0.85), (3, false, Cmp::Ge, 0.40), (3, false, Cmp::Lt, 0.80), (4, false, Cmp::Ge, -0.70), (4, false, Cmp::Lt, -0.45)] },
+    Idea { name: "singularitarian", name_ru: "сингулярианец", family: "Rationalists / governance", conds: &[(0, false, Cmp::Ge, -0.20), (0, false, Cmp::Lt, 0.00), (1, false, Cmp::Ge, 0.00), (1, false, Cmp::Lt, 0.20), (2, false, Cmp::Ge, 0.70), (2, false, Cmp::Lt, 0.90), (3, false, Cmp::Ge, 0.50), (3, false, Cmp::Lt, 0.70), (4, false, Cmp::Ge, -0.60), (4, false, Cmp::Lt, -0.40)] },
+    Idea { name: "technocratic globalist", name_ru: "технократ-глобалист", family: "Rationalists / governance", conds: &[(0, false, Cmp::Ge, 0.00), (0, false, Cmp::Lt, 0.30), (1, false, Cmp::Ge, -0.40), (1, false, Cmp::Lt, 0.00), (2, false, Cmp::Ge, 0.25), (2, false, Cmp::Lt, 0.80), (3, false, Cmp::Ge, -0.70), (3, false, Cmp::Lt, 0.70), (4, false, Cmp::Ge, -1.00), (4, false, Cmp::Lt, -0.60)] },
+    Idea { name: "critical theorist", name_ru: "критический теоретик", family: "Western left", conds: &[(0, false, Cmp::Ge, -0.85), (0, false, Cmp::Lt, -0.50), (1, false, Cmp::Ge, 0.35), (1, false, Cmp::Lt, 0.70), (2, false, Cmp::Ge, 0.05), (2, false, Cmp::Lt, 0.50), (3, false, Cmp::Ge, 0.20), (3, false, Cmp::Lt, 0.70), (4, false, Cmp::Ge, -0.70), (4, false, Cmp::Lt, -0.40)] },
+    Idea { name: "universalist left", name_ru: "универсалистские левые", family: "Western left", conds: &[(0, false, Cmp::Ge, -0.85), (0, false, Cmp::Lt, -0.65), (1, false, Cmp::Ge, 0.80), (1, false, Cmp::Le, 1.00), (2, false, Cmp::Ge, 0.40), (2, false, Cmp::Lt, 0.60), (3, false, Cmp::Ge, -0.30), (3, false, Cmp::Lt, -0.10), (4, false, Cmp::Ge, -0.80), (4, false, Cmp::Lt, -0.60)] },
+    Idea { name: "climate activist", name_ru: "климатический активист", family: "Western left", conds: &[(0, false, Cmp::Ge, -0.45), (0, false, Cmp::Lt, -0.25), (1, false, Cmp::Ge, 0.40), (1, false, Cmp::Lt, 0.60), (2, false, Cmp::Ge, -0.45), (2, false, Cmp::Lt, -0.25), (3, false, Cmp::Ge, -0.35), (3, false, Cmp::Lt, -0.15), (4, false, Cmp::Ge, -0.90), (4, false, Cmp::Lt, -0.70)] },
+    Idea { name: "party-state modernizer", name_ru: "партийный государственник-модернизатор", family: "Non-Western powers", conds: &[(0, false, Cmp::Ge, -0.85), (0, false, Cmp::Lt, -0.65), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.90), (2, false, Cmp::Ge, 0.10), (2, false, Cmp::Lt, 0.30), (3, false, Cmp::Ge, 0.00), (3, false, Cmp::Lt, 0.20), (4, false, Cmp::Ge, 0.80), (4, false, Cmp::Le, 1.00)] },
+    Idea { name: "Hindu-nationalist modernizer", name_ru: "хиндутва-модернизатор", family: "Non-Western powers", conds: &[(0, false, Cmp::Ge, 0.25), (0, false, Cmp::Lt, 0.45), (1, false, Cmp::Ge, -0.80), (1, false, Cmp::Lt, -0.60), (2, false, Cmp::Ge, 0.05), (2, false, Cmp::Lt, 0.25), (3, false, Cmp::Ge, 0.40), (3, false, Cmp::Lt, 0.60), (4, false, Cmp::Ge, 0.70), (4, false, Cmp::Lt, 0.90)] },
+    Idea { name: "Marxist-Leninist (vanguardist)", name_ru: "марксист-ленинец (авангардист)", family: "20th-century canon", conds: &[(0, false, Cmp::Ge, -1.00), (0, false, Cmp::Lt, -0.90), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.85), (2, false, Cmp::Ge, 0.10), (2, false, Cmp::Lt, 0.30), (3, false, Cmp::Ge, -0.30), (3, false, Cmp::Lt, -0.10), (4, false, Cmp::Ge, 0.40), (4, false, Cmp::Lt, 0.60)] },
+    Idea { name: "Maoist", name_ru: "маоист", family: "20th-century canon", conds: &[(0, false, Cmp::Ge, -1.00), (0, false, Cmp::Lt, -0.90), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.90), (2, false, Cmp::Ge, -0.05), (2, false, Cmp::Lt, 0.15), (3, false, Cmp::Ge, -0.25), (3, false, Cmp::Lt, -0.05), (4, false, Cmp::Ge, 0.55), (4, false, Cmp::Lt, 0.75)] },
+    Idea { name: "anarcho-communist", name_ru: "анархо-коммунист", family: "20th-century canon", conds: &[(0, false, Cmp::Ge, -0.95), (0, false, Cmp::Lt, -0.75), (1, false, Cmp::Ge, 0.75), (1, false, Cmp::Lt, 0.95), (2, false, Cmp::Ge, -0.05), (2, false, Cmp::Lt, 0.15), (3, false, Cmp::Ge, -0.30), (3, false, Cmp::Lt, -0.10), (4, false, Cmp::Ge, -0.40), (4, false, Cmp::Lt, -0.20)] },
+    Idea { name: "Evolian traditionalist", name_ru: "эволианский традиционалист", family: "20th-century canon", conds: &[(0, false, Cmp::Ge, -0.95), (0, false, Cmp::Lt, -0.75), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.85), (2, false, Cmp::Ge, -0.95), (2, false, Cmp::Lt, -0.75), (3, false, Cmp::Ge, 0.80), (3, false, Cmp::Le, 1.00), (4, false, Cmp::Ge, 0.45), (4, false, Cmp::Lt, 0.65)] },
+    Idea { name: "classical liberal", name_ru: "классический либерал", family: "20th-century canon", conds: &[(0, false, Cmp::Ge, 0.85), (0, false, Cmp::Le, 1.00), (1, false, Cmp::Ge, 0.65), (1, false, Cmp::Lt, 0.85), (2, false, Cmp::Ge, 0.05), (2, false, Cmp::Lt, 0.25), (3, false, Cmp::Ge, -0.40), (3, false, Cmp::Lt, -0.20), (4, false, Cmp::Ge, -0.65), (4, false, Cmp::Lt, -0.45)] },
+    Idea { name: "state conservative émigré", name_ru: "государственник-эмигрант", family: "20th-century canon", conds: &[(0, false, Cmp::Ge, -0.50), (0, false, Cmp::Lt, -0.30), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.80), (2, false, Cmp::Ge, -0.80), (2, false, Cmp::Lt, -0.60), (3, false, Cmp::Ge, 0.45), (3, false, Cmp::Lt, 0.65), (4, false, Cmp::Ge, 0.70), (4, false, Cmp::Lt, 0.90)] },
+    Idea { name: "anti-totalitarian conservative", name_ru: "антитоталитарный консерватор", family: "20th-century canon", conds: &[(0, false, Cmp::Ge, -0.20), (0, false, Cmp::Lt, 0.00), (1, false, Cmp::Ge, 0.25), (1, false, Cmp::Lt, 0.45), (2, false, Cmp::Ge, -0.80), (2, false, Cmp::Lt, -0.60), (3, false, Cmp::Ge, 0.35), (3, false, Cmp::Lt, 0.55), (4, false, Cmp::Ge, -0.45), (4, false, Cmp::Lt, -0.25)] },
+    Idea { name: "authoritarian realist", name_ru: "авторитарный реалист", family: "20th-century canon", conds: &[(0, false, Cmp::Ge, 0.00), (0, false, Cmp::Lt, 0.20), (1, false, Cmp::Ge, -1.00), (1, false, Cmp::Lt, -0.80), (2, false, Cmp::Ge, -0.40), (2, false, Cmp::Lt, -0.20), (3, false, Cmp::Ge, 0.00), (3, false, Cmp::Lt, 0.20), (4, false, Cmp::Ge, 0.75), (4, false, Cmp::Lt, 0.95)] },
 ];
 
 impl Idea {
@@ -181,6 +137,24 @@ impl Idea {
                 }
             })
             .fold(f64::INFINITY, f64::min)
+    }
+    /// Euclidean gap between the profile and the box. Zero when the profile
+    /// sits inside; otherwise the root sum of squares of the violated margins.
+    pub fn distance(&self, vector: &[f64; Axis::ALL.len()]) -> f64 {
+        self.conds
+            .iter()
+            .map(|&(axis, absolute, comparison, threshold)| {
+                let value = if absolute { vector[axis].abs() } else { vector[axis] };
+                let gap = if matches!(comparison, Cmp::Lt | Cmp::Le) {
+                    value - threshold
+                } else {
+                    threshold - value
+                };
+                gap.max(0.0)
+            })
+            .map(|gap| gap * gap)
+            .sum::<f64>()
+            .sqrt()
     }
 }
 
@@ -229,6 +203,35 @@ pub fn rank(vector: &[f64; Axis::ALL.len()]) -> Vec<(&'static Idea, f64)> {
     picked
 }
 
+pub const MAX_NEARBY: usize = 3;
+
+/// Nearest labels for a profile no box contains: one per family, closest
+/// first. `rank` stays exact; the UI falls back to this only when it empties.
+pub fn closest(vector: &[f64; Axis::ALL.len()]) -> Vec<(&'static Idea, f64)> {
+    let mut scored: Vec<(&'static Idea, f64)> = IDEAS
+        .iter()
+        .map(|idea| (idea, idea.distance(vector)))
+        .collect();
+    scored.sort_by(|a, b| {
+        a.1.partial_cmp(&b.1)
+            .unwrap_or(std::cmp::Ordering::Equal)
+            .then_with(|| a.0.name.cmp(b.0.name))
+    });
+    let mut seen: Vec<&'static str> = Vec::new();
+    let mut picked = Vec::new();
+    for (idea, distance) in scored {
+        if seen.contains(&idea.family) {
+            continue;
+        }
+        seen.push(idea.family);
+        picked.push((idea, distance));
+        if picked.len() == MAX_NEARBY {
+            break;
+        }
+    }
+    picked
+}
+
 pub const MAX_MATCHES: usize = 5;
 
 pub fn assess(vector: &[f64; Axis::ALL.len()]) -> Vec<(&'static str, f64)> {
@@ -240,12 +243,12 @@ pub fn assess(vector: &[f64; Axis::ALL.len()]) -> Vec<(&'static str, f64)> {
 
 #[cfg(test)]
 mod tests {
-    use super::{assess, IDEAS};
+    use super::{assess, closest, IDEAS, MAX_NEARBY};
     use crate::axis::Axis;
 
     #[test]
     fn table_is_well_formed() {
-        assert!(IDEAS.len() > 80);
+        assert!(IDEAS.len() > 40);
         for idea in IDEAS {
             assert!(!idea.conds.is_empty(), "{} has no conditions", idea.name);
             for &(axis, _, _, threshold) in idea.conds {
@@ -265,17 +268,22 @@ mod tests {
     }
 
     #[test]
-    fn specificity_orders_narrow_labels_first() {
-        let spec = |name: &str| {
-            IDEAS
-                .iter()
-                .find(|idea| idea.name == name)
-                .expect("label exists")
-                .log_specificity()
-        };
-        assert!(
-            spec("Hoxhaist") < spec("Marxist-Leninist (vanguardist)"),
-            "a narrower box must come first among equally deep matches"
-        );
+    fn every_figure_matches_a_label() {
+        for figure in crate::vectors::FIGURES {
+            assert!(
+                !assess(&figure.vector).is_empty(),
+                "{} has no label",
+                figure.name
+            );
+        }
+    }
+
+    #[test]
+    fn closest_fills_in_when_nothing_matches() {
+        let vector = [0.0; Axis::ALL.len()];
+        let nearby = closest(&vector);
+        assert_eq!(nearby.len(), MAX_NEARBY);
+        assert!(nearby.iter().all(|&(_, d)| d > 0.0));
+        assert!(nearby.windows(2).all(|w| w[0].0.family != w[1].0.family));
     }
 }

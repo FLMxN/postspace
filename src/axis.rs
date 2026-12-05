@@ -3,8 +3,8 @@ pub enum Axis {
     Market,
     Autonomy,
     Progress,
-    Obscurity,
-    Revolutionism,
+    Cosmism,
+    Exopolitics,
 }
 
 impl Axis {
@@ -12,8 +12,8 @@ impl Axis {
         Self::Market,
         Self::Autonomy,
         Self::Progress,
-        Self::Obscurity,
-        Self::Revolutionism,
+        Self::Cosmism,
+        Self::Exopolitics,
     ];
 
     pub const fn index(self) -> usize {
@@ -21,8 +21,8 @@ impl Axis {
             Self::Market => 0,
             Self::Autonomy => 1,
             Self::Progress => 2,
-            Self::Obscurity => 3,
-            Self::Revolutionism => 4,
+            Self::Cosmism => 3,
+            Self::Exopolitics => 4,
         }
     }
 
@@ -31,28 +31,28 @@ impl Axis {
             Self::Market => "Market",
             Self::Autonomy => "Autonomy",
             Self::Progress => "Progress",
-            Self::Obscurity => "Obscurantism",
-            Self::Revolutionism => "Revolutionism",
+            Self::Cosmism => "Cosmism",
+            Self::Exopolitics => "Exopolitics",
         }
     }
 
     pub const fn positive_pole(self) -> &'static str {
         match self {
-            Self::Market => "free-market",
+            Self::Market => "market",
             Self::Autonomy => "autonomy",
             Self::Progress => "progress and enhancement",
-            Self::Obscurity => "obscurantist",
-            Self::Revolutionism => "revolution",
+            Self::Cosmism => "maximalism",
+            Self::Exopolitics => "particularism",
         }
     }
 
     pub const fn negative_pole(self) -> &'static str {
         match self {
-            Self::Market => "state-directed",
-            Self::Autonomy => "authority",
+            Self::Market => "planning",
+            Self::Autonomy => "regime",
             Self::Progress => "tradition and nature",
-            Self::Obscurity => "plain-speaking",
-            Self::Revolutionism => "reformism",
+            Self::Cosmism => "minimalism",
+            Self::Exopolitics => "universalism",
         }
     }
 }

@@ -4,7 +4,7 @@ mod card;
 mod ideas;
 mod vectors;
 
-use crate::ideas::assess;
+use crate::ideas::{assess, closest};
 use assessment::{all_questions, Question};
 use axis::Axis;
 use rand::seq::SliceRandom;
@@ -130,11 +130,18 @@ fn main() {
     }
 
     let matched_ideas = assess(&vector);
-    let matched_names: Vec<&str> = matched_ideas.iter().map(|(name, _)| *name).collect();
+    let mut matched_names: Vec<&str> = matched_ideas.iter().map(|(name, _)| *name).collect();
+    let fallback = if matched_ideas.is_empty() { closest(&vector) } else { Vec::new() };
+    if matched_names.is_empty() {
+        matched_names = fallback.iter().map(|(idea, _)| idea.name).collect();
+    }
 
     println!("\nClosest labels:");
-    if matched_ideas.is_empty() {
-        println!("- none: this profile is too mixed (or too centrist) for any label in the table");
+    if !fallback.is_empty() {
+        println!("- no exact intersection, nearest labels instead");
+    }
+    for (idea, distance) in &fallback {
+        println!("- ~{} (gap {distance:.2})", idea.name);
     }
     for (name, clearance) in &matched_ideas {
         println!("- {name} (clearance {clearance:+.2})");

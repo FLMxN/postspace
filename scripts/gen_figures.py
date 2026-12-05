@@ -2,92 +2,99 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 R = [
- ('Neoreaction / Dark Enlightenment', [
-  ('Curtis Yarvin (Mencius Moldbug)', 0.65,-0.7,-0.4,0.7,0.8),
-  ('Nick Land', 0.9,-0.33,0.25,0.9,0.75),
-  ('Hans-Hermann Hoppe', 0.95,-0.75,-0.38,0.2,0.3),
-  ('Michael Anissimov', 0.45,-0.33,-0.25,0.2,0.1),
-  ('Spandrell', 0.25,-0.9,-0.45,0.4,0.1),
-  ('Steve Sailer', 0.2,-0.72,-0.48,-0.6,-0.2),
-  ('Vox Day (Theodore Beale)', 0.55,-0.77,-0.4,0.3,0.5),
+ ('Русская власть и вертикаль', [
+  ('Vladimir Putin', 'Владимир Путин', -0.45,-0.92,-0.1,0.05,0.9),
+  ('Vladislav Surkov', 'Владислав Сурков', -0.55,-0.75,0.15,0.7,0.7),
+  ('Dmitry Medvedev', 'Дмитрий Медведев', -0.2,-0.8,-0.15,0.1,0.75),
+  ('Sergey Karaganov', 'Сергей Караганов', -0.3,-0.55,0.0,0.25,1.0),
+  ('Vladimir Solovyov', 'Владимир Соловьёв', -0.4,-0.95,-0.3,0.45,0.95),
  ]),
- ('Alt-right / internet-native right', [
-  ('Jack Donovan', -0.15,-0.7,-0.45,0.1,0.1),
-  ('Michael Malice', 0.3,0.65,0.12,-0.4,0.2),
-  ('Kantbot', 0.1,-0.75,-0.33,0.6,0.1),
-  ('Bronze Age Pervert (Costin Alamariu)', 0,-0.93,-0.55,0.8,0.4),
-  ('Nick Fuentes', -0.6,-0.9,-0.53,-0.3,0.3),
-  ('Andrew Anglin', -0.55,-0.9,-0.55,0.2,0.5),
-  ('Millennial Woes', -0.5,-0.85,-0.5,0.4,0.2),
+ ('Русская империя и православие', [
+  ('Alexander Dugin', 'Александр Дугин', -0.85,-0.95,-0.65,0.9,0.9),
+  ('Alexander Prokhanov', 'Александр Проханов', -0.85,-0.9,-0.45,0.75,0.9),
+  ('Konstantin Malofeev', 'Константин Малофеев', -0.15,-0.85,-0.6,0.6,0.85),
+  ('Nikita Mikhalkov', 'Никита Михалков', -0.4,-0.8,-0.7,0.5,0.7),
  ]),
- ('Alt-internet traditionalist / vitalist', [
-  ('Raw Egg Nationalist', -0.35,-0.68,-0.75,0.1,0.2),
-  ('Zero HP Lovecraft', -0.25,-0.7,-0.68,0.5,0.2),
-  ('The Golden One', -0.3,-0.8,-0.82,0.2,0.2),
-  ('Varg Vikernes', -0.7,-0.9,-0.82,0.5,0.5),
-  ('Jay Dyer', -0.8,-0.85,-0.55,0.7,0.3),
-  ('Owen Benjamin', -0.6,-0.85,-0.72,0.6,0.3),
-  ('E. Michael Jones', -0.6,-0.82,-0.62,0.4,0.1),
+ ('Ирредентисты и нацболы', [
+  ('Igor Strelkov', 'Игорь Стрелков', -0.6,-0.95,-0.45,0.1,1.0),
+  ('Eduard Limonov', 'Эдуард Лимонов', -0.8,-0.55,-0.3,0.45,0.75),
+  ('Zakhar Prilepin', 'Захар Прилепин', -0.7,-0.85,-0.3,0.55,0.8),
  ]),
- ('Post-right / identitarian / traditionalist', [
-  ('Guillaume Faye', -0.5,-0.82,-0.38,0.4,0.8),
-  ('Alain de Benoist', -0.6,-0.62,-0.47,0.6,0.4),
-  ('Jason Jorjani', 0.2,-0.5,0.05,0.8,0.4),
-  ('Julius Evola', -0.8,-0.95,-0.88,0.9,0.7),
-  ('Alexander Dugin', -0.85,-0.93,-0.65,0.9,0.9),
-  ('Jonathan Bowden', -0.55,-0.8,-0.4,0.6,0.6),
+ ('Русский ультрас', [
+  ('Maxim Martsinkevich (Tesak)', 'Максим Марцинкевич (Тесак)', -0.45,-0.9,-0.55,-0.15,0.6),
+  ('Egor Prosvirnin', 'Егор Просвирнин', -0.3,-0.8,-0.4,0.3,0.6),
  ]),
- ('Left / post-left internet', [
-  ('Vaush (Ian Kochinski)', -0.35,0.8,0.57,-0.6,-0.4),
-  ('Hasan Piker', -0.7,0.65,0.53,-0.5,-0.2),
-  ('Noam Chomsky', -0.75,0.9,0.5,-0.2,0.1),
-  ('Hakim Bey', -0.6,0.9,0.05,0.7,0.8),
-  ('Bob Black', -0.7,0.85,-0.1,-0.2,0.7),
-  ('John Zerzan', -0.85,0.65,-0.53,-0.2,0.9),
-  ('Ted Kaczynski', -0.75,-0.2,-0.93,-0.4,0.9),
-  ('Felix Biederman (Chapo Trap House)', -0.6,0.72,0.47,0.3,0.3),
-  ('Dasha Nekrasova (Red Scare)', -0.5,0.72,0.2,0.5,0.4),
-  ('Natalie Wynn (ContraPoints)', -0.4,0.75,0.68,0.3,-0.2),
-  ('Mark Fisher (k-punk)', -0.65,0.75,0.47,0.2,0.2),
+ ('Технократы и госкапитализм', [
+  ('German Gref', 'Герман Греф', 0.7,-0.25,0.55,-0.1,0.0),
+  ('Alexei Kudrin', 'Алексей Кудрин', 0.8,0.25,0.35,-0.35,-0.3),
+  ('Yevgeny Prigozhin', 'Евгений Пригожин', -0.4,-0.9,-0.1,-0.2,0.9),
  ]),
- ('Internet tankies', [
-  ('Jackson Hinkle', -0.85,-0.82,0.1,0.3,0.7),
-  ('FinnishBolshevik', -0.9,-0.72,0.22,0.2,0.8),
-  ('Vladimir Lenin', -0.9,-0.95,0.15,-0.2,1),
-  ('Mao Zedong', -0.95,-0.99,0.05,-0.2,1),
+ ('Русский бизнес и IT', [
+  ('Pavel Durov', 'Павел Дуров', 0.75,0.9,0.5,0.25,-0.5),
+  ('Oleg Tinkov', 'Олег Тиньков', 0.95,0.35,0.3,-0.5,-0.65),
+  ('Arkady Volozh', 'Аркадий Волож', 0.8,0.35,0.7,0.15,-0.55),
+  ('Mikhail Khodorkovsky', 'Михаил Ходорковский', 0.85,0.55,0.3,-0.1,-0.55),
  ]),
- ('Accelerationism / posthumanism', [
-  ('Reza Negarestani', -0.1,0.28,0.65,0.9,0.1),
-  ('Ray Brassier', -0.1,0.3,0.45,0.7,0.1),
-  ('Ubermarginal', -0.45,0.6,0.4,0.85,0.45),
+ ('Русская либеральная оппозиция', [
+  ('Alexei Navalny', 'Алексей Навальный', 0.55,0.75,0.3,-0.35,0.15),
+  ('Garry Kasparov', 'Гарри Каспаров', 0.8,0.7,0.35,-0.45,-0.4),
  ]),
- ('Crypto / cypherpunk / techno-libertarian', [
-  ('Satoshi Nakamoto', 0.85,0.7,0.3,-0.4,0.2),
-  ('Cody Wilson', 0.9,0.62,0.1,-0.2,0.6),
-  ('Timothy C. May', 0.8,0.77,0.5,-0.3,0.3),
-  ('Peter Thiel', 0.9,0.1,0.2,-0.2,-0.1),
-  ('Ayn Rand', 0.95,0.53,-0.03,-0.6,-0.4),
+ ('Русские блогеры и урбанисты', [
+  ('Maxim Kats', 'Максим Кац', 0.45,0.7,0.55,-0.65,-0.6),
+  ('Ilya Varlamov', 'Илья Варламов', 0.4,0.35,0.6,-0.9,-0.55),
  ]),
- ('Rationalist internet', [
-  ('Eliezer Yudkowsky', -0.1,0.1,0.8,0.4,0),
-  ('Scott Alexander', 0.1,0.65,0.65,-0.4,-0.2),
-  ('Gwern Branwen', 0.2,0.25,0.6,0.6,0),
+ ('Русские левые', [
+  ('Mikhail Svetov', 'Михаил Светов', 0.85,0.9,0.45,-0.3,-0.5),
+  ('Nikolay Platoshkin', 'Николай Платошкин', -0.95,-0.5,0.0,0.05,0.5),
+  ('Dmitry Puchkov (Goblin)', 'Дмитрий Пучков (Гоблин)', -0.6,-0.6,-0.5,0.0,0.65),
  ]),
- ('Conspiracy / raw schizo', [
-  ('Terry A. Davis', -0.5,-0.03,-0.05,1,0.9),
-  ('Alex Jones', -0.2,-0.6,-0.5,0.9,0.5),
-  ('Q (anonymous)', -0.3,-0.9,-0.45,0.95,0.6),
+ ('Русские конспирологи и космисты', [
+  ('Mikhail Khazin', 'Михаил Хазин', -0.75,-0.7,-0.4,0.65,0.35),
+  ('Dmitry Itskov', 'Дмитрий Ицков', 0.5,0.2,0.95,0.9,0.0),
  ]),
- ('Russian / CIS internet', [
-  ('Mikhail Khazin', -0.7,-0.85,-0.55,0.4,0.4),
-  ('Igor Strelkov', -0.6,-0.95,-0.5,0.2,0.9),
-  ('Egor Prosvirnin', -0.3,-0.9,-0.45,0.2,0.5),
-  ('Maxim Martsinkevich (Tesak)', -0.4,-0.97,-0.57,0,0.6),
-  ('Artemy Lebedev', 0.3,0.3,0.25,0.3,0.1),
-  ('Mikhail Svetov', 0.9,0.93,0.45,-0.5,-0.6),
-  ('Yevgeny Prigozhin', -0.5,-0.9,-0.25,-0.2,0.7),
-  ('Eduard Limonov', -0.8,-0.85,-0.3,0.3,0.8),
-  ('Nestor Makhno', -0.85,0.8,0.05,-0.2,1),
+ ('Мир: постлиберальные правые', [
+  ('Curtis Yarvin (Mencius Moldbug)', 'Кёртис Ярвин (Менций Молдбог)', 0.65,-0.7,-0.4,0.3,0.2),
+  ('Nick Land', 'Ник Лэнд', 0.9,-0.33,0.25,0.9,0.3),
+  ('Bronze Age Pervert (Costin Alamariu)', 'Bronze Age Pervert (Костадин Аламариу)', 0.0,-0.93,-0.55,0.8,0.6),
+  ('Nick Fuentes', 'Ник Фуэнтес', -0.6,-0.9,-0.53,-0.3,0.3),
+  ('Donald Trump', 'Дональд Трамп', 0.5,-0.5,-0.35,-0.15,0.75),
+  ('JD Vance', 'Джей Ди Вэнс', 0.35,-0.55,-0.3,0.15,0.6),
+  ('Andrew Tate', 'Эндрю Тейт', 0.45,-0.6,-0.35,0.05,0.7),
+  ('Jordan Peterson', 'Джордан Питерсон', 0.15,-0.45,-0.5,0.55,0.25),
+ ]),
+ ('Мир: техноэлита', [
+  ('Elon Musk', 'Илон Маск', 0.75,0.25,0.95,0.95,0.35),
+  ('Peter Thiel', 'Питер Тиль', 0.9,0.25,0.55,0.4,0.2),
+  ('Sam Altman', 'Сэм Альтман', 0.55,0.0,0.95,0.75,0.15),
+  ('Vitalik Buterin', 'Виталик Бутерин', 0.6,0.8,0.65,0.7,-0.6),
+  ('Balaji Srinivasan', 'Баладжи Сринивасан', 0.9,0.9,0.75,0.5,-0.55),
+ ]),
+ ('Мир: рационалисты и управление', [
+  ('Eliezer Yudkowsky', 'Элиезер Юдковский', -0.1,0.1,0.8,0.6,-0.5),
+  ('Ursula von der Leyen', 'Урсула фон дер Ляйен', 0.2,-0.3,0.35,-0.6,-0.9),
+  ('Yuval Noah Harari', 'Юваль Ной Харари', 0.1,-0.1,0.7,0.6,-0.7),
+ ]),
+ ('Мир: левые и климат', [
+  ('Noam Chomsky', 'Ноам Хомский', -0.75,0.9,0.5,-0.2,-0.7),
+  ('Slavoj Žižek', 'Славой Жижек', -0.75,0.45,0.15,0.6,-0.5),
+  ('Greta Thunberg', 'Грета Тунберг', -0.35,0.5,-0.35,-0.25,-0.8),
+ ]),
+ ('Мир: незападные державы', [
+  ('Xi Jinping', 'Си Цзиньпин', -0.75,-1.0,0.2,0.1,0.9),
+  ('Narendra Modi', 'Нарендра Моди', 0.35,-0.7,0.15,0.5,0.8),
+ ]),
+ ('XX век: Россия', [
+  ('Vladimir Lenin', 'Владимир Ленин', -1.0,-0.95,0.2,-0.2,0.5),
+  ('Nestor Makhno', 'Нестор Махно', -0.85,0.85,0.05,-0.2,-0.3),
+  ('Ivan Ilyin', 'Иван Ильин', -0.4,-0.9,-0.7,0.55,0.8),
+  ('Aleksandr Solzhenitsyn', 'Александр Солженицын', -0.1,0.35,-0.7,0.45,-0.35),
+ ]),
+ ('XX век: мир', [
+  ('Mao Zedong', 'Мао Цзэдун', -1.0,-1.0,0.05,-0.15,0.65),
+  ('Julius Evola', 'Юлиус Эвола', -0.85,-0.95,-0.85,0.9,0.55),
+  ('Friedrich Hayek', 'Фридрих Хайек', 0.95,0.75,0.15,-0.3,-0.55),
+  ('Michel Foucault', 'Мишель Фуко', -0.6,0.6,0.4,0.3,-0.6),
+  ('Carl Schmitt', 'Карл Шмитт', 0.1,-0.9,-0.3,0.1,0.85),
  ]),
 ]
 
@@ -98,34 +105,36 @@ def fmt(x):
 
 out = ['//! Reference figure vectors for similarity matching.',
  '//!',
- '//! The roster is curated rather than encyclopaedic: 65 figures in 11 clusters,',
- '//! weighted toward internet-native scenes (neoreaction, alt-right, alt-trad,',
- '//! post-right, post-left, internet tankies, accel, cypherpunk, rationalist,',
- '//! crank / conspiracy and the RU segment) plus a few canonical anchors',
- '//! (Rand, Chomsky, Lenin, Mao, Evola, Dugin, Kaczynski) that the lower-internet',
- '//! labels otherwise float free from.',
+ '//! The roster is curated rather than encyclopaedic: 60 figures in 17 clusters.',
+ '//! Roughly half are Russian 21st-century: Kremlin power, the imperial right,',
+ '//! street ultras, technocrats, business and IT, liberal opposition, the left,',
+ '//! conspiracies and cosmists. A third are world 21st-century: post-liberal',
+ '//! right, tech elite, rationalists, global governance, the left, non-Western',
+ '//! powers. The rest are a 20th-century canon (Lenin, Mao, Makhno, Ilyin,',
+ '//! Solzhenitsyn, Evola, Hayek, Foucault, Schmitt) that anchors the outer poles.',
  '//!',
  '//! Every vector is hand-assigned in scripts/gen_figures.py, which regenerates',
  '//! this file: edit the table there, not the FIGURES array here.',
  '',
  'use crate::axis::Axis;', '', '#[derive(Clone, Copy, Debug)]',
- 'pub struct Figure {', '    pub name: &\'static str,',
+ 'pub struct Figure {', '    pub name: &\'static str,', '    #[allow(dead_code)] // web label', '    pub name_ru: &\'static str,',
  '    pub vector: [f64; Axis::ALL.len()],', '}', '',
- 'const fn profile(', "    name: &'static str,", '    market: f64,', '    autonomy: f64,', '    progress: f64,',
- '    obscurity: f64,', '    revolutionism: f64,',
+ 'const fn profile(', "    name: &'static str,", "    name_ru: &'static str,", '    market: f64,', '    autonomy: f64,', '    progress: f64,',
+ '    cosmism: f64,', '    power: f64,',
  ') -> Figure {', '    let mut vector = [0.0; Axis::ALL.len()];',
  '    vector[Axis::Market.index()] = market;',
  '    vector[Axis::Autonomy.index()] = autonomy;',
  '    vector[Axis::Progress.index()] = progress;',
- '    vector[Axis::Obscurity.index()] = obscurity;',
- '    vector[Axis::Revolutionism.index()] = revolutionism;',
- '    Figure { name, vector }', '}', '', '', 'pub const FIGURES: &[Figure] = &[']
+ '    vector[Axis::Cosmism.index()] = cosmism;',
+ '    vector[Axis::Exopolitics.index()] = power;',
+ '    Figure { name, name_ru, vector }', '}', '', '', 'pub const FIGURES: &[Figure] = &[']
 n = 0
 for fam, figs in R:
     out.append(f'    // ── {fam} ' + '─' * max(3, 66 - len(fam)))
-    for name, m, a, p, o, r in figs:
+    for name, name_ru, m, a, p, o, r in figs:
         out.append('    profile(')
         out.append(f'        "{name}",')
+        out.append(f'        "{name_ru}",')
         for v in (m, a, p, o, r):
             out.append(f'        {fmt(v)},')
         out.append('    ),')

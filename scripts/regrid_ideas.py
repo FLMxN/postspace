@@ -17,6 +17,9 @@ as authored; a lower bound above its upper bound collapses to the midpoint.
     python3 scripts/regrid_ideas.py --from HEAD --out src/ideas.rs
 
 Only `Idea { ... }` lines are rewritten; the rest is kept from the current file.
+The PAIRS map below describes the seven-to-five merge only. The fifth axis
+(exopolitics) replaced revolutionism afterwards and was authored by hand,
+so re-running this script against the present axes would be wrong.
 """
 
 import argparse

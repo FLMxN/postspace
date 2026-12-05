@@ -17,8 +17,8 @@ AXES = [
     "Market",
     "Autonomy",
     "Progress",
-    "Obscurity",
-    "Revolutionism",
+    "Cosmism",
+    "Exopolitics",
 ]
 
 GROUP_RE = re.compile(
