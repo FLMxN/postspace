@@ -54,7 +54,7 @@ const QUESTION_GROUPS: &[QuestionGroup] = &[
             "Tech monopolies should be broken up and their infrastructure turned into public utilities.",
             "The state should guarantee a job, a home and a clinic to everyone who asks.",
             "Advertising and consumer credit should be restricted as forms of manipulation.",
-            "Rationing essential goods in an ecological crisis is fairer than letting prices decide.",
+            "Rationing essential goods when they run short is fairer than letting prices decide.",
         ],
     },
     QuestionGroup {
